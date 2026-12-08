@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://debaray500.github.io/iampdf/sitemap.xml
