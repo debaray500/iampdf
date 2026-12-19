@@ -92,6 +92,20 @@ nav.related a{display:block;padding:10px 0;border-top:1px solid #2a3565}
 footer{max-width:720px;margin:0 auto;padding:0 18px 36px;color:#9aa3c7;font-size:14px}
 footer a{color:#9aa3c7}
 </style>
+<style>
+/* colorful-2026 guide theme */
+@keyframes rainbowShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+body{background:linear-gradient(180deg,#1b0533,#0b1030 40%,#04121f)}
+header{background:linear-gradient(120deg,#312e81,#6d28d9,#be185d,#ea580c,#0e7490,#312e81);background-size:300% 300%;animation:rainbowShift 16s ease infinite}
+h1{background:linear-gradient(90deg,#fde68a,#f9a8d4,#c4b5fd,#7dd3fc,#6ee7b7);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{color:#f0abfc}
+.cta{background:linear-gradient(90deg,#f59e0b,#ef4444,#ec4899,#8b5cf6,#2563eb,#f59e0b);background-size:280% 100%;animation:rainbowShift 8s ease infinite;border-radius:999px;box-shadow:0 12px 28px rgba(219,39,119,.45);transition:transform .16s}
+.cta:hover{transform:translateY(-2px) scale(1.02)}
+.card{background:linear-gradient(140deg,#241056,#141a3d 60%,#0a2a3a);border:2px solid #6d28d9;border-radius:18px}
+nav.related a{transition:transform .15s,color .15s}
+nav.related a:hover{transform:translateX(5px);color:#f9a8d4}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <header><a class="brand" href="https://debaray500.github.io/iampdf/">I AM PDF</a><p>351 free tools in your browser — no account, no sign-up, files never leave your device.</p></header>
