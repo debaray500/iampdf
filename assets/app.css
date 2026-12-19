@@ -94,17 +94,17 @@ footer a{text-decoration:none;font-weight:600}
 .infopage ul li{margin-top:4px}
 .infopage .backlink{display:inline-block;margin-bottom:14px;font-weight:700;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;font-size:14px}
 .tooldesc{font-size:14.5px;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:0 0 14px;line-height:1.55}
-.sheet-back{position:fixed;inset:0;background:rgba(8,10,30,.55);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:.22s}
-.sheet-back.open{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--surface);border-radius:24px 24px 0 0;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;box-shadow:0 -18px 60px rgba(0,0,0,.35);transform:translateY(102%);transition:transform .28s cubic-bezier(.32,.9,.35,1)}
-.sheet.open{transform:none}
-@media(min-width:760px){.sheet{left:50%;right:auto;bottom:24px;transform:translate(-50%,30px);width:680px;max-width:calc(100vw - 32px);border-radius:24px;max-height:88vh}.sheet.open{transform:translate(-50%,0)}}
-.sheet-head{display:flex;align-items:center;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--border)}
-.sheet-head .tile{width:44px;height:44px;margin:0;flex:0 0 auto}
-.sheet-head h2{font-size:18px;line-height:1.25;flex:1;min-width:0}
-.sheet-head p{font-size:12.5px;color:var(--muted)}
+.op-back{position:fixed;inset:0;background:rgba(8,10,30,.55);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:.22s}
+.op-back.open{opacity:1;pointer-events:auto}
+.opview{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--surface);border-radius:24px 24px 0 0;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;box-shadow:0 -18px 60px rgba(0,0,0,.35);transform:translateY(102%);transition:transform .28s cubic-bezier(.32,.9,.35,1)}
+.opview{transform:none}
+@media(min-width:760px){.opview{left:50%;right:auto;bottom:24px;transform:translate(-50%,30px);width:680px;max-width:calc(100vw - 32px);border-radius:24px;max-height:88vh}.opview{transform:translate(-50%,0)}}
+.op-head{display:flex;align-items:center;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--border)}
+.op-head .tile{width:44px;height:44px;margin:0;flex:0 0 auto}
+.op-head h2{font-size:18px;line-height:1.25;flex:1;min-width:0}
+.op-head p{font-size:12.5px;color:var(--muted)}
 .xbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);font-size:18px;cursor:pointer;flex:0 0 auto}
-.sheet-body{overflow-y:auto;padding:16px 18px 24px;-webkit-overflow-scrolling:touch}
+.op-body{overflow-y:auto;padding:16px 18px 24px;-webkit-overflow-scrolling:touch}
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:600;font-size:13.5px;margin-bottom:6px}
 .field input[type=text],.field input[type=number],.field input[type=date],.field input[type=color],.field select,.field textarea{width:100%;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:12px 13px;font-size:15px;background:var(--surface);outline:0;min-height:48px}
@@ -209,13 +209,13 @@ body.dark .faq-item{border-color:#2b3565}
 footer{border-top:5px solid transparent;border-image:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#06b6d4,#8b5cf6,#ec4899) 1}
 .runbtn{background:linear-gradient(90deg,#f59e0b,#ef4444,#ec4899,#8b5cf6,#2563eb,#f59e0b);background-size:280% 100%;animation:rainbowShift 8s ease infinite;transition:transform .16s}
 .runbtn:hover:not(:disabled){transform:translateY(-2px) scale(1.01)}
-.sheet-head .tile{font-size:24px}
+.op-head .tile{font-size:24px}
 .tooldesc{background:linear-gradient(120deg,#fdf4ff,#eef4ff,#ecfeff);border-color:#e9d5ff}
 body.dark .tooldesc{background:linear-gradient(120deg,#2a1150,#131a4a,#0a2a3a)}
 .infopage h2{background:linear-gradient(90deg,#2563eb,#9333ea,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
 .empty b{font-size:22px}
-@media(min-width:760px){.sheet:not(.open){transform:translate(-50%,130%);visibility:hidden}}
-.sheet{transition:transform .28s cubic-bezier(.32,.9,.35,1),visibility .28s}
+@media(min-width:760px){.opview{transform:translate(-50%,130%);visibility:hidden}}
+.opview{transition:transform .28s cubic-bezier(.32,.9,.35,1),visibility .28s}
 /* manual-2026 controls */
 .mc{margin:2px 0 6px}
 .mc-row{display:flex;align-items:center;gap:10px}
@@ -251,10 +251,10 @@ body.dark .mc-cell{background:rgba(255,255,255,.06)}
 .mc-toggle{margin-top:10px;background:none;border:0;color:#7c3aed;font-weight:700;font-size:13.5px;cursor:pointer;padding:8px 2px;min-height:40px}
 
 /* operating-page-2026: tool runs on its own page inside the one website */
-.sheet.operating{position:relative;left:auto;right:auto;bottom:auto;top:auto;transform:none;width:100%;max-width:840px;margin:20px auto 8px;max-height:none;border-radius:26px;visibility:visible;opacity:1;z-index:1}
-.sheet.operating.open{transform:none}
-.sheet.operating .sheet-body{overflow:visible;max-height:none}
-@media(min-width:760px){.sheet.operating{left:auto;right:auto;bottom:auto;transform:none;width:100%;max-width:840px;max-height:none}.sheet.operating.open{transform:none}.sheet.operating:not(.open){transform:none;visibility:visible}}
+.opview{position:relative;left:auto;right:auto;bottom:auto;top:auto;transform:none;width:100%;max-width:840px;margin:20px auto 8px;max-height:none;border-radius:26px;visibility:visible;opacity:1;z-index:1}
+.opview.open{transform:none}
+.opview .op-body{overflow:visible;max-height:none}
+@media(min-width:760px){.opview{left:auto;right:auto;bottom:auto;transform:none;width:100%;max-width:840px;max-height:none}.opview.open{transform:none}.opview:not(.open){transform:none;visibility:visible}}
 .opwrap{padding:0 14px}
 .backbar{max-width:840px;margin:14px auto 0;padding:0 2px}
 .backbar a{display:inline-flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;color:#fff;background:linear-gradient(120deg,#7c3aed,#db2777);padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(219,39,119,.35);min-height:44px}
@@ -262,25 +262,30 @@ body.dark .mc-cell{background:rgba(255,255,255,.06)}
 /* manual-2026 extra: tap options, big file/checkbox */
 .mc-chip.on{background:linear-gradient(120deg,#ec4899,#8b5cf6);color:#fff;border-color:#fff;box-shadow:0 10px 22px rgba(219,39,119,.45)}
 .mc-select-small{opacity:.75;font-size:13px!important;min-height:40px!important}
-.sheet-body input[type=file]{width:100%;padding:16px;border:2.5px dashed #c4b5fd;border-radius:16px;background:linear-gradient(120deg,#fdf4ff,#eef4ff);font-weight:700;min-height:60px;cursor:pointer}
-body.dark .sheet-body input[type=file]{background:linear-gradient(120deg,#2a1150,#131a4a)}
-.sheet-body input[type=file]::file-selector-button{background:linear-gradient(120deg,#ec4899,#8b5cf6);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;margin-right:12px;cursor:pointer;min-height:48px}
-.sheet-body input[type=checkbox]{width:30px;height:30px;accent-color:#db2777;cursor:pointer;flex:0 0 auto}
-.sheet-body input[type=date]{min-height:56px;font-size:17px;font-weight:700}
+.op-body input[type=file]{width:100%;padding:16px;border:2.5px dashed #c4b5fd;border-radius:16px;background:linear-gradient(120deg,#fdf4ff,#eef4ff);font-weight:700;min-height:60px;cursor:pointer}
+body.dark .op-body input[type=file]{background:linear-gradient(120deg,#2a1150,#131a4a)}
+.op-body input[type=file]::file-selector-button{background:linear-gradient(120deg,#ec4899,#8b5cf6);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;margin-right:12px;cursor:pointer;min-height:48px}
+.op-body input[type=checkbox]{width:30px;height:30px;accent-color:#db2777;cursor:pointer;flex:0 0 auto}
+.op-body input[type=date]{min-height:56px;font-size:17px;font-weight:700}
 
 /* ilovepdf-style operating view: big picker, option cards, one big action */
 .mc-options{gap:10px}
 .mc-options .mc-chip{flex:1 1 30%;min-height:58px;border-radius:16px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 .mc-options .mc-chip::before{content:'';width:18px;height:18px;flex:0 0 auto;border-radius:50%;border:3px solid #c4b5fd;background:#fff}
 .mc-options .mc-chip.on::before{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 4px #db2777}
-.sheet-body .runbtn{width:100%;min-height:64px;font-size:19px;border-radius:18px;margin-top:18px}
-.sheet-body .field>label{font-size:16px;font-weight:800}
+.op-body .runbtn{width:100%;min-height:64px;font-size:19px;border-radius:18px;margin-top:18px}
+.op-body .field>label{font-size:16px;font-weight:800}
 
-.sheet-body span[id$="_val"]{display:none}
+.op-body span[id$="_val"]{display:none}
 
 /* same-website operating view identity */
-.sheet-brand{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff;background:linear-gradient(100deg,#4c1d95,#7c3aed 35%,#db2777 70%,#f97316);border-radius:24px 24px 0 0}
-.sheet-brand b{font-size:17px;letter-spacing:.02em}
-.sheet-backbtn{margin-left:auto;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.65);color:#fff;font-weight:800;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-size:14px}
-.sheet-backbtn:active{transform:scale(.95)}
-.sheet.operating .sheet-brand{border-radius:26px 26px 0 0}
+.op-brand{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff;background:linear-gradient(100deg,#4c1d95,#7c3aed 35%,#db2777 70%,#f97316);border-radius:24px 24px 0 0}
+.op-brand b{font-size:17px;letter-spacing:.02em}
+.op-backbtn{margin-left:auto;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.65);color:#fff;font-weight:800;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-size:14px}
+.op-backbtn:active{transform:scale(.95)}
+.opview .op-brand{border-radius:26px 26px 0 0}
+
+/* full operating page (no popup) */
+.opview{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;visibility:visible!important;opacity:1!important;max-height:none!important;width:100%;max-width:840px;margin:20px auto 8px;border-radius:26px;background:var(--surface);box-shadow:0 24px 60px rgba(76,29,149,.22);display:flex;flex-direction:column;overflow:hidden}
+.op-body{overflow:visible!important;max-height:none!important;padding:16px 18px 24px}
+.op-back{display:none!important}

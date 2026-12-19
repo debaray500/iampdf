@@ -9508,7 +9508,7 @@ function renderGrid(){
       + '<h3>'+esc(t.name)+'</h3>'
       + '<p>'+esc(t.desc || t.category)+'</p>'
       + '<span class="cat">'+esc(t.category)+'</span>';
-    card.addEventListener('click', function(){ openTool(t.id); });
+    card.addEventListener('click', function(){ window.location.href = 'tools/' + t.id + '.html'; });
     grid.appendChild(card);
   });
 }
@@ -9569,13 +9569,13 @@ var HELPERS = {
 };
 
 /* ---------- tool panel ---------- */
-var sheet = $('sheet'), sheetBack = $('sheetBack'), sheetBody = $('sheetBody');
+var opviewEl = $('opview'), opBack = $('opBack'), opBody = $('opBody');
 var currentTool = null, currentSpec = null;
-function closeSheet(){ if(window.__TOOL_PAGE_ID){ window.location.href = '../'; return; } sheet.classList.remove('open'); sheetBack.classList.remove('open'); currentTool=null; }
-$('sheetClose').addEventListener('click', closeSheet);
-var sbb=$('sheetBackBtn'); if(sbb) sbb.addEventListener('click', closeSheet);
-sheetBack.addEventListener('click', closeSheet);
-document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
+function closeOp(){ window.location.href = '../'; }
+var opc=$('opClose'); if(opc) opc.addEventListener('click', closeOp);
+var sbb=$('opBackBtn'); if(sbb) sbb.addEventListener('click', closeOp);
+if(opBack) opBack.addEventListener('click', closeOp);
+
 
 function fieldHTML(inp){
   var req = inp.required ? ' required' : '';
@@ -9618,12 +9618,12 @@ function openTool(id){
   var spec = Registry[id] || null;
   currentTool = tool; currentSpec = spec;
   var hue = toolHue(tool);
-  $('sheetTile').textContent = toolIcon(tool);
-  $('sheetTile').style.setProperty('--h', hue);
-  $('sheetTile').style.setProperty('--h2', (hue + 45) % 360);
-  $('sheetTile').style.background = 'linear-gradient(135deg,hsl('+hue+' 95% 55%),hsl('+((hue+45)%360)+' 95% 58%))';
-  $('sheetTitle').textContent = tool.name;
-  $('sheetCat').textContent = tool.category + (tool.desc ? ' — ' + tool.desc : '');
+  $('opTile').textContent = toolIcon(tool);
+  $('opTile').style.setProperty('--h', hue);
+  $('opTile').style.setProperty('--h2', (hue + 45) % 360);
+  $('opTile').style.background = 'linear-gradient(135deg,hsl('+hue+' 95% 55%),hsl('+((hue+45)%360)+' 95% 58%))';
+  $('opTitle').textContent = tool.name;
+  $('opCat').textContent = tool.category + (tool.desc ? ' — ' + tool.desc : '');
   var html = tool.desc ? '<p class="tooldesc">'+esc(tool.desc)+'</p>' : '';
   if(!spec){
     html += '<div class="note warn"><b>This tool is not available in this build.</b><br>It is listed so nothing is hidden, but no working version could be included yet.</div>';
@@ -9636,8 +9636,8 @@ function openTool(id){
     html += '<button class="runbtn" id="runBtn" type="button">Run — '+esc(tool.name)+'</button>';
     html += '<div class="result" id="resultBox" style="display:none"></div>';
   }
-  sheetBody.innerHTML = html;
-  sheet.classList.add('open'); sheetBack.classList.add('open');
+  opBody.innerHTML = html;
+  
   var runBtn = $('runBtn');
   if(runBtn){
     runBtn.addEventListener('click', function(){
@@ -9659,7 +9659,7 @@ function openTool(id){
       if(inp.type==='range'){ var r=$('f_'+inp.key); if(r) r.addEventListener('input', function(){ var s=$('f_'+inp.key+'_val'); if(s) s.textContent=r.value; }); }
     });
   }
-  sheetBody.scrollTop = 0;
+  opBody.scrollTop = 0;
   /* deep link: the open tool's id becomes the page hash (e.g. #merge-pdf) */
   if(!window.__TOOL_PAGE_ID){ try{ history.replaceState(null, '', '#' + id); }catch(e){} }
 }
@@ -9702,7 +9702,7 @@ function routeHash(){
   if(INFO_PAGES.indexOf('page-'+h)>=0){ showPage('page-'+h); return; }
   if(h){
     for(var i=0;i<CATALOG.length;i++){
-      if(CATALOG[i].id===h){ hidePages(); openTool(h); break; }
+      if(CATALOG[i].id===h){ window.location.replace('tools/' + h + '.html'); break; }
     }
   }
 }
@@ -9713,7 +9713,7 @@ document.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('[data-close-page]');
   if(b){ e.preventDefault(); hidePages(); document.getElementById('tools').scrollIntoView({behavior:'smooth'}); return; }
   var g = e.target.closest && e.target.closest('[data-goto]');
-  if(g){ e.preventDefault(); hidePages(); openTool(g.getAttribute('data-goto')); }
+  if(g){ e.preventDefault(); window.location.href = 'tools/' + g.getAttribute('data-goto') + '.html'; }
 });
 
 /* ---------- init ---------- */
@@ -9985,7 +9985,7 @@ function enhanceDate(el){
   el.parentNode.insertBefore(row, el.nextSibling);
 }
 function enhanceAll(){
-  var body=document.getElementById('sheetBody');
+  var body=document.getElementById('opBody');
   if(!body) return;
   enhanceXY(body);
   body.querySelectorAll('input[type="number"],input[type="range"]:not(.mc-slider)').forEach(enhanceNumber);
@@ -9994,7 +9994,7 @@ function enhanceAll(){
   body.querySelectorAll('select').forEach(enhanceSelect);
   body.querySelectorAll('input[type="date"]').forEach(enhanceDate);
 }
-var body=document.getElementById('sheetBody');
+var body=document.getElementById('opBody');
 if(body){
   var pending=false;
   new MutationObserver(function(){
