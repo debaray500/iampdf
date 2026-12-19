@@ -51,474 +51,497 @@
  ]
 }
 </script>
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f4f6fb;color:#17203a;line-height:1.6}
-header{background:#0b1030;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.15rem}
-header span{color:#9db4ff;font-weight:400;font-size:.9rem;margin-left:8px}
-main{max-width:820px;margin:0 auto;padding:20px 16px 48px}
-nav.crumbs{font-size:.9rem;color:#5a6a8a;margin:6px 0 14px}nav.crumbs a{color:#2456e6;text-decoration:none}
-h1{font-size:2rem;line-height:1.2;margin:.2em 0 .3em}h2{font-size:1.3rem;margin:1.4em 0 .4em}
-.lead{font-size:1.12rem;color:#33415e}
-.cta{display:inline-block;background:#2456e6;color:#fff;font-weight:700;font-size:1.1rem;padding:14px 28px;border-radius:12px;text-decoration:none;margin:14px 0}
-.cta:hover{background:#1a41b8}
-.card{background:#fff;border:1px solid #dde4f2;border-radius:14px;padding:16px 20px;margin:16px 0}
+<link rel="stylesheet" href="../assets/app.css?v=20261219d">
+<style>/* colorful-2026 rainbow animated theme */
+@keyframes rainbowShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes wiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-7deg) scale(1.14)}75%{transform:rotate(7deg) scale(1.14)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(180deg,#fdf4ff,#eef4ff 35%,#ecfeff 65%,#fffbeb);color:#17203a;line-height:1.6}
+header{background:linear-gradient(90deg,#1e1b4b,#6d28d9,#db2777,#ea580c,#0e7490,#1e1b4b);background-size:300% 100%;animation:rainbowShift 16s ease infinite;color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:800;font-size:1.2rem}
+header span{color:#fbcfe8;font-weight:600;font-size:.92rem;margin-left:8px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+nav.crumbs{font-size:.92rem;color:#5a6a8a;margin:6px 0 14px}nav.crumbs a{color:#7c3aed;text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.32rem;margin:1.4em 0 .4em;background:linear-gradient(90deg,#dc2626,#ea580c,#16a34a,#0891b2,#9333ea,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.13rem;color:#33415e}
+.toolhero{--h:262;--h2:307;display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,hsl(var(--h) 92% 52%),hsl(var(--h2) 92% 56%));background-size:220% 220%;animation:rainbowShift 12s ease infinite;color:#fff;border-radius:22px;padding:22px 20px;margin:8px 0 16px;box-shadow:0 18px 38px hsl(var(--h) 90% 50% / .38);position:relative;overflow:hidden}
+.toolhero::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-60px;top:-70px;background:rgba(255,255,255,.22)}
+.toolhero h1{margin:0;color:#fff;position:relative;z-index:1}
+.toolhero .lead{color:#fff;opacity:.95;margin:.35em 0 0;position:relative;z-index:1}
+.bigicon{flex:0 0 auto;width:78px;height:78px;border-radius:22px;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 12px 26px rgba(0,0,0,.25);animation:floaty 4.5s ease-in-out infinite;position:relative;z-index:1}
+@media(max-width:480px){.bigicon{width:62px;height:62px;font-size:34px;border-radius:18px}.toolhero{padding:18px 16px;gap:13px}h1{font-size:1.65rem}}
+.cta{display:inline-block;background:linear-gradient(90deg,#f59e0b,#ef4444,#ec4899,#8b5cf6,#2563eb,#f59e0b);background-size:280% 100%;animation:rainbowShift 8s ease infinite;color:#fff;font-weight:800;font-size:1.12rem;padding:15px 30px;border-radius:999px;text-decoration:none;margin:14px 0;box-shadow:0 12px 28px rgba(219,39,119,.42);transition:transform .16s}
+.cta:hover{transform:translateY(-2px) scale(1.03)}
+.cta:active{transform:scale(.97)}
+.card{background:linear-gradient(140deg,#fdf4ff,#ffffff 55%,#ecfeff);border:2px solid #e9d5ff;border-radius:18px;padding:16px 20px;margin:16px 0;box-shadow:0 8px 22px rgba(147,51,234,.12)}
 ol.steps li{margin:.45em 0}
-.faq h3{margin:1em 0 .2em;font-size:1.05rem}.faq p{margin:.2em 0 .8em;color:#33415e}
-.related{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.related a{display:block;background:#fff;border:1px solid #dde4f2;border-radius:10px;padding:10px 14px;color:#17203a;text-decoration:none}
-.related a:hover{border-color:#2456e6}.related small{display:block;color:#5a6a8a}
-.note{border-left:4px solid #2456e6;background:#eaf0ff;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
-footer{background:#0b1030;color:#c6d2f5;padding:22px 20px;font-size:.92rem}footer a{color:#fff}
-.toolgrid{list-style:none;padding:0}.toolgrid li{background:#fff;border:1px solid #dde4f2;border-radius:10px;padding:10px 14px;margin:8px 0}
-.toolgrid a{font-weight:600;color:#17203a;text-decoration:none}.toolgrid small{display:block;color:#5a6a8a}
-.catnav a{display:inline-block;margin:3px 4px 3px 0;background:#fff;border:1px solid #dde4f2;border-radius:999px;padding:5px 12px;color:#2456e6;text-decoration:none;font-size:.92rem}</style>
+.faq h3{margin:1em 0 .2em;font-size:1.05rem;color:#6d28d9}.faq p{margin:.2em 0 .8em;color:#33415e}
+.related,.toolgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+@media(max-width:520px){.related,.toolgrid{grid-template-columns:1fr 1fr;gap:10px}}
+.tcard{--h:262;--h2:307;background:linear-gradient(155deg,hsl(var(--h) 100% 96%),#fff 55%,hsl(var(--h2) 100% 94%));border:2px solid hsl(var(--h) 88% 74%);border-radius:18px;box-shadow:0 6px 16px hsl(var(--h) 85% 55% / .16);animation:cardIn .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0ms);transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden}
+.tcard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,hsl(var(--h) 95% 55%),hsl(var(--h2) 95% 58%))}
+.tcard:hover{transform:translateY(-5px) scale(1.02) rotate(-.4deg);border-color:hsl(var(--h) 95% 55%);box-shadow:0 16px 32px hsl(var(--h) 90% 50% / .34)}
+.tcard a{display:flex;gap:11px;align-items:flex-start;padding:15px 14px;color:#17203a;text-decoration:none}
+.ticon{flex:0 0 auto;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,hsl(var(--h) 95% 55%),hsl(var(--h2) 95% 58%));border:2.5px solid #fff;box-shadow:0 8px 18px hsl(var(--h) 90% 50% / .42);display:flex;align-items:center;justify-content:center;font-size:24px}
+.tcard:hover .ticon{animation:wiggle .5s ease}
+.ttext{min-width:0}.ttext strong{display:block;color:hsl(var(--h) 70% 24%);line-height:1.3}
+.ttext small{display:block;color:#5a6a8a;margin-top:3px;line-height:1.4}
+.note{border-left:6px solid #db2777;background:linear-gradient(120deg,#fdf2f8,#eef4ff);padding:12px 16px;border-radius:0 14px 14px 0;margin:16px 0}
+footer{background:linear-gradient(90deg,#1e1b4b,#6d28d9,#be185d,#1d4ed8);background-size:280% 100%;animation:rainbowShift 18s ease infinite;color:#f3e8ff;padding:22px 20px;font-size:.95rem}
+footer a{color:#fff;font-weight:700}
+.catnav a{display:inline-block;margin:3px 4px 3px 0;background:hsl(var(--pc,262) 100% 97%);border:2px solid hsl(var(--pc,262) 85% 72%);border-radius:999px;padding:6px 13px;color:hsl(var(--pc,262) 75% 32%);text-decoration:none;font-size:.92rem;font-weight:600;transition:transform .15s,box-shadow .15s}
+.catnav a:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 18px hsl(var(--pc,262) 90% 60% / .35)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 </head>
 <body>
-<header><a href="../">I AM PDF</a><span>351 free tools, no sign-up</span></header>
+<header><div class="hwrap"><a class="logo" href="../" aria-label="I AM PDF home"><span class="logo-mark">PDF</span><span><b>I AM PDF</b><span>Every tool. Completely free.</span></span></a><a class="btn btn-ghost" style="margin-left:auto" href="index.html">All 351 tools</a></div></header>
 <main>
 <nav class="crumbs"><a href="../">Home</a> › Tools</nav>
-<h1>All 351 free tools</h1>
-<p class="lead">PDF, image, document, calculator, writing and planning tools — free, no sign-up, and most run entirely in your browser so your files stay on your device.</p>
+<div class="toolhero" style="--h:292;--h2:337"><span class="bigicon" aria-hidden="true">🌈</span><div><h1>All 351 free tools</h1>
+<p class="lead">PDF, image, document, calculator, writing and planning tools — free, no sign-up, and most run entirely in your browser so your files stay on your device.</p></div></div>
 <p class="catnav">
-<a href="#cat-pdf-tools">PDF Tools (15)</a>
-<a href="#cat-image-tools">Image Tools (25)</a>
-<a href="#cat-document-tools">Document Tools (28)</a>
-<a href="#cat-ocr-and-scanner">OCR and Scanner (10)</a>
-<a href="#cat-file-converters">File Converters (14)</a>
-<a href="#cat-advanced-pdf-tools">Advanced PDF Tools (15)</a>
-<a href="#cat-calculators-math">Calculators &amp; Math (22)</a>
-<a href="#cat-writing-text">Writing &amp; Text (22)</a>
-<a href="#cat-audio-media">Audio &amp; Media (21)</a>
-<a href="#cat-communication-language">Communication &amp; Language (19)</a>
-<a href="#cat-productivity-organization">Productivity &amp; Organization (20)</a>
-<a href="#cat-money-commerce">Money &amp; Commerce (20)</a>
-<a href="#cat-time-planning">Time &amp; Planning (20)</a>
-<a href="#cat-internet-privacy">Internet &amp; Privacy (20)</a>
-<a href="#cat-data-tables">Data &amp; Tables (20)</a>
-<a href="#cat-home-travel-life">Home, Travel &amp; Life (20)</a>
-<a href="#cat-ocr-scan">OCR &amp; Scan (9)</a>
-<a href="#cat-optimize">Optimize (4)</a>
-<a href="#cat-convert-to-pdf">Convert to PDF (2)</a>
-<a href="#cat-convert-from-pdf">Convert from PDF (7)</a>
-<a href="#cat-edit">Edit (14)</a>
-<a href="#cat-security">Security (4)</a>
+<a style="--pc:222" href="#cat-pdf-tools">📕 PDF Tools (15)</a>
+<a style="--pc:330" href="#cat-image-tools">🖼️ Image Tools (25)</a>
+<a style="--pc:190" href="#cat-document-tools">📄 Document Tools (28)</a>
+<a style="--pc:304" href="#cat-ocr-and-scanner">📷 OCR and Scanner (10)</a>
+<a style="--pc:24" href="#cat-file-converters">🔄 File Converters (14)</a>
+<a style="--pc:262" href="#cat-advanced-pdf-tools">🚀 Advanced PDF Tools (15)</a>
+<a style="--pc:174" href="#cat-calculators-math">🧮 Calculators &amp; Math (22)</a>
+<a style="--pc:96" href="#cat-writing-text">✍️ Writing &amp; Text (22)</a>
+<a style="--pc:316" href="#cat-audio-media">🎬 Audio &amp; Media (21)</a>
+<a style="--pc:204" href="#cat-communication-language">🌐 Communication &amp; Language (19)</a>
+<a style="--pc:244" href="#cat-productivity-organization">✅ Productivity &amp; Organization (20)</a>
+<a style="--pc:138" href="#cat-money-commerce">💰 Money &amp; Commerce (20)</a>
+<a style="--pc:164" href="#cat-time-planning">⏰ Time &amp; Planning (20)</a>
+<a style="--pc:232" href="#cat-internet-privacy">🔐 Internet &amp; Privacy (20)</a>
+<a style="--pc:38" href="#cat-data-tables">📊 Data &amp; Tables (20)</a>
+<a style="--pc:346" href="#cat-home-travel-life">🏠 Home, Travel &amp; Life (20)</a>
+<a style="--pc:292" href="#cat-ocr-scan">🔍 OCR &amp; Scan (9)</a>
+<a style="--pc:152" href="#cat-optimize">⚡ Optimize (4)</a>
+<a style="--pc:212" href="#cat-convert-to-pdf">📥 Convert to PDF (2)</a>
+<a style="--pc:198" href="#cat-convert-from-pdf">📤 Convert from PDF (7)</a>
+<a style="--pc:284" href="#cat-edit">✏️ Edit (14)</a>
+<a style="--pc:2" href="#cat-security">🛡️ Security (4)</a>
 </p>
 <h2 id="cat-pdf-tools"><a href="category-pdf-tools.html" style="color:inherit;text-decoration:none">PDF Tools</a></h2>
 <p>The everyday PDF jobs: merging, splitting, compressing, rotating and converting PDF files without installing anything.</p>
 <ul class="toolgrid">
-<li><a href="merge-pdf.html">Merge PDF</a><small>Combine several PDFs into one file.</small></li>
-<li><a href="split-pdf.html">Split PDF</a><small>Split a PDF into separate pages or ranges.</small></li>
-<li><a href="compress-pdf.html">Compress PDF</a><small>Shrink a PDF file without losing pages.</small></li>
-<li><a href="pdf-to-jpg.html">PDF to JPG</a><small>Turn PDF pages into JPG images.</small></li>
-<li><a href="jpg-to-pdf.html">JPG to PDF</a><small>Turn JPG images into a PDF document.</small></li>
-<li><a href="rotate-pdf.html">Rotate PDF</a><small>Rotate PDF pages left or right.</small></li>
-<li><a href="organize-pdf.html">Organize PDF</a><small>Reorder, move and arrange PDF pages.</small></li>
-<li><a href="delete-pdf-pages.html">Delete PDF Pages</a><small>Remove unwanted pages from a PDF.</small></li>
-<li><a href="extract-pdf-pages.html">Extract PDF Pages</a><small>Save selected pages as a new PDF.</small></li>
-<li><a href="add-page-numbers.html">Add Page Numbers</a><small>Stamp page numbers on every page.</small></li>
-<li><a href="add-watermark.html">Add Watermark</a><small>Add text or image watermarks to a PDF.</small></li>
-<li><a href="protect-pdf.html">Protect PDF</a><small>About locking a PDF with a password — and what a browser can and cannot do.</small></li>
-<li><a href="unlock-pdf.html">Unlock PDF</a><small>Open a PDF you own when your browser can read it, and save an unlocked copy where possible.</small></li>
-<li><a href="repair-pdf.html">Repair PDF</a><small>Fix a damaged or unreadable PDF file.</small></li>
-<li><a href="text-to-pdf.html">Text to PDF</a><small>Turn plain text into a clean PDF.</small></li>
+<li class="tcard" style="--h:208;--h2:253;--d:0ms"><a href="merge-pdf.html"><span class="ticon" aria-hidden="true">🧩</span><span class="ttext"><strong>Merge PDF</strong><small>Combine several PDFs into one file.</small></span></a></li>
+<li class="tcard" style="--h:244;--h2:289;--d:35ms"><a href="split-pdf.html"><span class="ticon" aria-hidden="true">✂️</span><span class="ttext"><strong>Split PDF</strong><small>Split a PDF into separate pages or ranges.</small></span></a></li>
+<li class="tcard" style="--h:203;--h2:248;--d:70ms"><a href="compress-pdf.html"><span class="ticon" aria-hidden="true">🗜️</span><span class="ttext"><strong>Compress PDF</strong><small>Shrink a PDF file without losing pages.</small></span></a></li>
+<li class="tcard" style="--h:222;--h2:267;--d:105ms"><a href="pdf-to-jpg.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>PDF to JPG</strong><small>Turn PDF pages into JPG images.</small></span></a></li>
+<li class="tcard" style="--h:247;--h2:292;--d:140ms"><a href="jpg-to-pdf.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>JPG to PDF</strong><small>Turn JPG images into a PDF document.</small></span></a></li>
+<li class="tcard" style="--h:212;--h2:257;--d:175ms"><a href="rotate-pdf.html"><span class="ticon" aria-hidden="true">🔄</span><span class="ttext"><strong>Rotate PDF</strong><small>Rotate PDF pages left or right.</small></span></a></li>
+<li class="tcard" style="--h:242;--h2:287;--d:210ms"><a href="organize-pdf.html"><span class="ticon" aria-hidden="true">🗂️</span><span class="ttext"><strong>Organize PDF</strong><small>Reorder, move and arrange PDF pages.</small></span></a></li>
+<li class="tcard" style="--h:206;--h2:251;--d:245ms"><a href="delete-pdf-pages.html"><span class="ticon" aria-hidden="true">🗑️</span><span class="ttext"><strong>Delete PDF Pages</strong><small>Remove unwanted pages from a PDF.</small></span></a></li>
+<li class="tcard" style="--h:202;--h2:247;--d:280ms"><a href="extract-pdf-pages.html"><span class="ticon" aria-hidden="true">📤</span><span class="ttext"><strong>Extract PDF Pages</strong><small>Save selected pages as a new PDF.</small></span></a></li>
+<li class="tcard" style="--h:206;--h2:251;--d:315ms"><a href="add-page-numbers.html"><span class="ticon" aria-hidden="true">🔢</span><span class="ttext"><strong>Add Page Numbers</strong><small>Stamp page numbers on every page.</small></span></a></li>
+<li class="tcard" style="--h:239;--h2:284;--d:350ms"><a href="add-watermark.html"><span class="ticon" aria-hidden="true">💧</span><span class="ttext"><strong>Add Watermark</strong><small>Add text or image watermarks to a PDF.</small></span></a></li>
+<li class="tcard" style="--h:226;--h2:271;--d:385ms"><a href="protect-pdf.html"><span class="ticon" aria-hidden="true">🔐</span><span class="ttext"><strong>Protect PDF</strong><small>About locking a PDF with a password — and what a browser can and cannot do.</small></span></a></li>
+<li class="tcard" style="--h:246;--h2:291;--d:420ms"><a href="unlock-pdf.html"><span class="ticon" aria-hidden="true">🔓</span><span class="ttext"><strong>Unlock PDF</strong><small>Open a PDF you own when your browser can read it, and save an unlocked copy where possible.</small></span></a></li>
+<li class="tcard" style="--h:240;--h2:285;--d:455ms"><a href="repair-pdf.html"><span class="ticon" aria-hidden="true">🛠️</span><span class="ttext"><strong>Repair PDF</strong><small>Fix a damaged or unreadable PDF file.</small></span></a></li>
+<li class="tcard" style="--h:249;--h2:294;--d:490ms"><a href="text-to-pdf.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Text to PDF</strong><small>Turn plain text into a clean PDF.</small></span></a></li>
 </ul><h2 id="cat-image-tools"><a href="category-image-tools.html" style="color:inherit;text-decoration:none">Image Tools</a></h2>
 <p>Compress, resize, crop, convert and clean up images, one at a time or in batches.</p>
 <ul class="toolgrid">
-<li><a href="image-compressor.html">Image Compressor</a><small>Shrink image files while keeping them sharp.</small></li>
-<li><a href="image-resizer.html">Image Resizer</a><small>Resize images to any width and height.</small></li>
-<li><a href="image-cropper.html">Image Cropper</a><small>Crop images to the exact area you need.</small></li>
-<li><a href="rotate-flip-image.html">Rotate &amp; Flip Image</a><small>Rotate or flip images in one tap.</small></li>
-<li><a href="jpg-to-png.html">JPG to PNG</a><small>Convert JPG images to PNG format.</small></li>
-<li><a href="png-to-jpg.html">PNG to JPG</a><small>Convert PNG images to JPG format.</small></li>
-<li><a href="webp-converter.html">WebP Converter</a><small>Convert images to or from WebP.</small></li>
-<li><a href="image-to-pdf.html">Image to PDF</a><small>Turn one or more images into a PDF.</small></li>
-<li><a href="image-metadata-viewer.html">Image Metadata Viewer</a><small>See EXIF and metadata inside an image.</small></li>
-<li><a href="remove-image-metadata.html">Remove Image Metadata</a><small>Strip EXIF and metadata from images.</small></li>
-<li><a href="image-quality-optimizer.html">Image Quality Optimizer</a><small>Balance file size and image quality.</small></li>
-<li><a href="image-format-inspector.html">Image Format Inspector</a><small>Inspect an image format, size and details.</small></li>
-<li><a href="batch-image-compressor.html">Batch Image Compressor</a><small>Compress many images in one go.</small></li>
-<li><a href="batch-image-resizer.html">Batch Image Resizer</a><small>Resize many images to one size.</small></li>
-<li><a href="batch-image-converter.html">Batch Image Converter</a><small>Convert many images to a new format.</small></li>
-<li><a href="background-remover.html">Background Remover</a><small>Remove the background from a photo.</small></li>
-<li><a href="image-watermark-editor.html">Image Watermark Editor</a><small>Add text or logo watermarks to images.</small></li>
-<li><a href="image-text-editor.html">Image Text Editor</a><small>Add and style text on your images.</small></li>
-<li><a href="image-border-frame.html">Image Border &amp; Frame</a><small>Add borders and frames to images.</small></li>
-<li><a href="image-color-adjuster.html">Image Color Adjuster</a><small>Adjust brightness, contrast and colour.</small></li>
-<li><a href="image-blur.html">Image Blur</a><small>Blur all or part of an image.</small></li>
-<li><a href="image-sharpen.html">Image Sharpen</a><small>Sharpen soft or slightly blurry photos.</small></li>
-<li><a href="image-noise-reduction.html">Image Noise Reduction</a><small>Reduce grain and noise in photos.</small></li>
-<li><a href="advanced-image-enhancer.html">Advanced Image Enhancer</a><small>Enhance photos with smarter processing.</small></li>
-<li><a href="image-format-export-studio.html">Image Format Export Studio</a><small>Export images in any format and quality.</small></li>
+<li class="tcard" style="--h:354;--h2:39;--d:0ms"><a href="image-compressor.html"><span class="ticon" aria-hidden="true">🗜️</span><span class="ttext"><strong>Image Compressor</strong><small>Shrink image files while keeping them sharp.</small></span></a></li>
+<li class="tcard" style="--h:316;--h2:1;--d:35ms"><a href="image-resizer.html"><span class="ticon" aria-hidden="true">📐</span><span class="ttext"><strong>Image Resizer</strong><small>Resize images to any width and height.</small></span></a></li>
+<li class="tcard" style="--h:333;--h2:18;--d:70ms"><a href="image-cropper.html"><span class="ticon" aria-hidden="true">🔲</span><span class="ttext"><strong>Image Cropper</strong><small>Crop images to the exact area you need.</small></span></a></li>
+<li class="tcard" style="--h:310;--h2:355;--d:105ms"><a href="rotate-flip-image.html"><span class="ticon" aria-hidden="true">🔄</span><span class="ttext"><strong>Rotate &amp; Flip Image</strong><small>Rotate or flip images in one tap.</small></span></a></li>
+<li class="tcard" style="--h:324;--h2:9;--d:140ms"><a href="jpg-to-png.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>JPG to PNG</strong><small>Convert JPG images to PNG format.</small></span></a></li>
+<li class="tcard" style="--h:342;--h2:27;--d:175ms"><a href="png-to-jpg.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>PNG to JPG</strong><small>Convert PNG images to JPG format.</small></span></a></li>
+<li class="tcard" style="--h:344;--h2:29;--d:210ms"><a href="webp-converter.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>WebP Converter</strong><small>Convert images to or from WebP.</small></span></a></li>
+<li class="tcard" style="--h:331;--h2:16;--d:245ms"><a href="image-to-pdf.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>Image to PDF</strong><small>Turn one or more images into a PDF.</small></span></a></li>
+<li class="tcard" style="--h:310;--h2:355;--d:280ms"><a href="image-metadata-viewer.html"><span class="ticon" aria-hidden="true">ℹ️</span><span class="ttext"><strong>Image Metadata Viewer</strong><small>See EXIF and metadata inside an image.</small></span></a></li>
+<li class="tcard" style="--h:338;--h2:23;--d:315ms"><a href="remove-image-metadata.html"><span class="ticon" aria-hidden="true">ℹ️</span><span class="ttext"><strong>Remove Image Metadata</strong><small>Strip EXIF and metadata from images.</small></span></a></li>
+<li class="tcard" style="--h:319;--h2:4;--d:350ms"><a href="image-quality-optimizer.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>Image Quality Optimizer</strong><small>Balance file size and image quality.</small></span></a></li>
+<li class="tcard" style="--h:313;--h2:358;--d:385ms"><a href="image-format-inspector.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Image Format Inspector</strong><small>Inspect an image format, size and details.</small></span></a></li>
+<li class="tcard" style="--h:346;--h2:31;--d:420ms"><a href="batch-image-compressor.html"><span class="ticon" aria-hidden="true">🗜️</span><span class="ttext"><strong>Batch Image Compressor</strong><small>Compress many images in one go.</small></span></a></li>
+<li class="tcard" style="--h:355;--h2:40;--d:455ms"><a href="batch-image-resizer.html"><span class="ticon" aria-hidden="true">📦</span><span class="ttext"><strong>Batch Image Resizer</strong><small>Resize many images to one size.</small></span></a></li>
+<li class="tcard" style="--h:303;--h2:348;--d:490ms"><a href="batch-image-converter.html"><span class="ticon" aria-hidden="true">📦</span><span class="ttext"><strong>Batch Image Converter</strong><small>Convert many images to a new format.</small></span></a></li>
+<li class="tcard" style="--h:349;--h2:34;--d:525ms"><a href="background-remover.html"><span class="ticon" aria-hidden="true">🌈</span><span class="ttext"><strong>Background Remover</strong><small>Remove the background from a photo.</small></span></a></li>
+<li class="tcard" style="--h:355;--h2:40;--d:560ms"><a href="image-watermark-editor.html"><span class="ticon" aria-hidden="true">💧</span><span class="ttext"><strong>Image Watermark Editor</strong><small>Add text or logo watermarks to images.</small></span></a></li>
+<li class="tcard" style="--h:303;--h2:348;--d:595ms"><a href="image-text-editor.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>Image Text Editor</strong><small>Add and style text on your images.</small></span></a></li>
+<li class="tcard" style="--h:337;--h2:22;--d:630ms"><a href="image-border-frame.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>Image Border &amp; Frame</strong><small>Add borders and frames to images.</small></span></a></li>
+<li class="tcard" style="--h:351;--h2:36;--d:665ms"><a href="image-color-adjuster.html"><span class="ticon" aria-hidden="true">🎨</span><span class="ttext"><strong>Image Color Adjuster</strong><small>Adjust brightness, contrast and colour.</small></span></a></li>
+<li class="tcard" style="--h:339;--h2:24;--d:700ms"><a href="image-blur.html"><span class="ticon" aria-hidden="true">🌫️</span><span class="ttext"><strong>Image Blur</strong><small>Blur all or part of an image.</small></span></a></li>
+<li class="tcard" style="--h:352;--h2:37;--d:735ms"><a href="image-sharpen.html"><span class="ticon" aria-hidden="true">✨</span><span class="ttext"><strong>Image Sharpen</strong><small>Sharpen soft or slightly blurry photos.</small></span></a></li>
+<li class="tcard" style="--h:354;--h2:39;--d:770ms"><a href="image-noise-reduction.html"><span class="ticon" aria-hidden="true">📺</span><span class="ttext"><strong>Image Noise Reduction</strong><small>Reduce grain and noise in photos.</small></span></a></li>
+<li class="tcard" style="--h:314;--h2:359;--d:805ms"><a href="advanced-image-enhancer.html"><span class="ticon" aria-hidden="true">✨</span><span class="ttext"><strong>Advanced Image Enhancer</strong><small>Enhance photos with smarter processing.</small></span></a></li>
+<li class="tcard" style="--h:343;--h2:28;--d:840ms"><a href="image-format-export-studio.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Image Format Export Studio</strong><small>Export images in any format and quality.</small></span></a></li>
 </ul><h2 id="cat-document-tools"><a href="category-document-tools.html" style="color:inherit;text-decoration:none">Document Tools</a></h2>
 <p>Convert and edit Word, text, Markdown and other documents, and create PDFs from them.</p>
 <ul class="toolgrid">
-<li><a href="docx-to-pdf.html">DOCX to PDF</a><small>Convert Word documents to PDF.</small></li>
-<li><a href="txt-to-pdf.html">TXT to PDF</a><small>Turn plain text files into a PDF.</small></li>
-<li><a href="pdf-text-extractor.html">PDF Text Extractor</a><small>Copy all text out of a PDF file.</small></li>
-<li><a href="docx-to-txt.html">DOCX to TXT</a><small>Extract plain text from a Word file.</small></li>
-<li><a href="txt-to-docx.html">TXT to DOCX</a><small>Turn plain text into a Word document.</small></li>
-<li><a href="markdown-to-pdf.html">Markdown to PDF</a><small>Turn Markdown notes into a PDF.</small></li>
-<li><a href="rtf-to-pdf.html">RTF to PDF</a><small>Convert RTF documents to PDF.</small></li>
-<li><a href="html-to-pdf.html">HTML to PDF</a><small>Turn an HTML page into a PDF.</small></li>
-<li><a href="pdf-to-docx.html">PDF to DOCX</a><small>Turn a PDF into an editable Word file.</small></li>
-<li><a href="docx-editor.html">DOCX Editor</a><small>Edit Word documents on your device.</small></li>
-<li><a href="pdf-to-pptx.html">PDF to PPTX</a><small>Turn a PDF into PowerPoint slides.</small></li>
-<li><a href="pdf-to-xlsx.html">PDF to XLSX</a><small>Turn PDF tables into Excel sheets.</small></li>
-<li><a href="document-comparison.html">Document Comparison</a><small>Compare two documents side by side.</small></li>
-<li><a href="document-page-layout.html">Document Page Layout</a><small>Change page size, margins and layout.</small></li>
-<li><a href="batch-document-converter.html">Batch Document Converter</a><small>Convert many documents in one go.</small></li>
-<li><a href="advanced-document-formatter.html">Advanced Document Formatter</a><small>Restyle documents with advanced formatting.</small></li>
-<li><a href="create-pdf-from-text.html">Create PDF from Text</a><small>Turn plain typed text into a PDF file you can share or print.</small></li>
-<li><a href="create-pdf-from-notes.html">Create PDF from Notes</a><small>Turn your written notes into a neat PDF file.</small></li>
-<li><a href="create-pdf-from-images.html">Create PDF from Multiple Images</a><small>Combine several images into one PDF file in the order you choose.</small></li>
-<li><a href="text-to-word.html">Text to Word</a><small>Convert plain text into a Word document you can open and edit.</small></li>
-<li><a href="word-to-text.html">Word to Text</a><small>Extract the plain text from a Word document.</small></li>
-<li><a href="document-viewer.html">Document Viewer</a><small>Open and read documents right in your browser without installing anything.</small></li>
-<li><a href="document-metadata-viewer.html">Document Metadata Viewer</a><small>See the hidden details stored in a document, such as its title, author and creation date.</small></li>
-<li><a href="file-manager.html">File Manager</a><small>Browse, rename and organise the files you have worked with on this site.</small></li>
-<li><a href="recent-files.html">Recent Files</a><small>Quickly find the files you worked with most recently on this site.</small></li>
-<li><a href="favorite-files.html">Favorite Files</a><small>Keep your most-used files in one list so you can open them fast.</small></li>
-<li><a href="share-pdf.html">Share PDF</a><small>Send a PDF to someone else from your device using your usual sharing options.</small></li>
-<li><a href="print-pdf.html">Print PDF</a><small>Send a PDF to your printer, or save it as a printed copy.</small></li>
+<li class="tcard" style="--h:166;--h2:211;--d:0ms"><a href="docx-to-pdf.html"><span class="ticon" aria-hidden="true">📘</span><span class="ttext"><strong>DOCX to PDF</strong><small>Convert Word documents to PDF.</small></span></a></li>
+<li class="tcard" style="--h:162;--h2:207;--d:35ms"><a href="txt-to-pdf.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>TXT to PDF</strong><small>Turn plain text files into a PDF.</small></span></a></li>
+<li class="tcard" style="--h:175;--h2:220;--d:70ms"><a href="pdf-text-extractor.html"><span class="ticon" aria-hidden="true">📤</span><span class="ttext"><strong>PDF Text Extractor</strong><small>Copy all text out of a PDF file.</small></span></a></li>
+<li class="tcard" style="--h:172;--h2:217;--d:105ms"><a href="docx-to-txt.html"><span class="ticon" aria-hidden="true">📘</span><span class="ttext"><strong>DOCX to TXT</strong><small>Extract plain text from a Word file.</small></span></a></li>
+<li class="tcard" style="--h:205;--h2:250;--d:140ms"><a href="txt-to-docx.html"><span class="ticon" aria-hidden="true">📘</span><span class="ttext"><strong>TXT to DOCX</strong><small>Turn plain text into a Word document.</small></span></a></li>
+<li class="tcard" style="--h:211;--h2:256;--d:175ms"><a href="markdown-to-pdf.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Markdown to PDF</strong><small>Turn Markdown notes into a PDF.</small></span></a></li>
+<li class="tcard" style="--h:203;--h2:248;--d:210ms"><a href="rtf-to-pdf.html"><span class="ticon" aria-hidden="true">📄</span><span class="ttext"><strong>RTF to PDF</strong><small>Convert RTF documents to PDF.</small></span></a></li>
+<li class="tcard" style="--h:179;--h2:224;--d:245ms"><a href="html-to-pdf.html"><span class="ticon" aria-hidden="true">🌐</span><span class="ttext"><strong>HTML to PDF</strong><small>Turn an HTML page into a PDF.</small></span></a></li>
+<li class="tcard" style="--h:186;--h2:231;--d:280ms"><a href="pdf-to-docx.html"><span class="ticon" aria-hidden="true">📘</span><span class="ttext"><strong>PDF to DOCX</strong><small>Turn a PDF into an editable Word file.</small></span></a></li>
+<li class="tcard" style="--h:205;--h2:250;--d:315ms"><a href="docx-editor.html"><span class="ticon" aria-hidden="true">📘</span><span class="ttext"><strong>DOCX Editor</strong><small>Edit Word documents on your device.</small></span></a></li>
+<li class="tcard" style="--h:189;--h2:234;--d:350ms"><a href="pdf-to-pptx.html"><span class="ticon" aria-hidden="true">📊</span><span class="ttext"><strong>PDF to PPTX</strong><small>Turn a PDF into PowerPoint slides.</small></span></a></li>
+<li class="tcard" style="--h:176;--h2:221;--d:385ms"><a href="pdf-to-xlsx.html"><span class="ticon" aria-hidden="true">📗</span><span class="ttext"><strong>PDF to XLSX</strong><small>Turn PDF tables into Excel sheets.</small></span></a></li>
+<li class="tcard" style="--h:214;--h2:259;--d:420ms"><a href="document-comparison.html"><span class="ticon" aria-hidden="true">⚖️</span><span class="ttext"><strong>Document Comparison</strong><small>Compare two documents side by side.</small></span></a></li>
+<li class="tcard" style="--h:174;--h2:219;--d:455ms"><a href="document-page-layout.html"><span class="ticon" aria-hidden="true">📄</span><span class="ttext"><strong>Document Page Layout</strong><small>Change page size, margins and layout.</small></span></a></li>
+<li class="tcard" style="--h:201;--h2:246;--d:490ms"><a href="batch-document-converter.html"><span class="ticon" aria-hidden="true">📦</span><span class="ttext"><strong>Batch Document Converter</strong><small>Convert many documents in one go.</small></span></a></li>
+<li class="tcard" style="--h:170;--h2:215;--d:525ms"><a href="advanced-document-formatter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Advanced Document Formatter</strong><small>Restyle documents with advanced formatting.</small></span></a></li>
+<li class="tcard" style="--h:176;--h2:221;--d:560ms"><a href="create-pdf-from-text.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Create PDF from Text</strong><small>Turn plain typed text into a PDF file you can share or print.</small></span></a></li>
+<li class="tcard" style="--h:206;--h2:251;--d:595ms"><a href="create-pdf-from-notes.html"><span class="ticon" aria-hidden="true">🗒️</span><span class="ttext"><strong>Create PDF from Notes</strong><small>Turn your written notes into a neat PDF file.</small></span></a></li>
+<li class="tcard" style="--h:164;--h2:209;--d:630ms"><a href="create-pdf-from-images.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>Create PDF from Multiple Images</strong><small>Combine several images into one PDF file in the order you choose.</small></span></a></li>
+<li class="tcard" style="--h:199;--h2:244;--d:665ms"><a href="text-to-word.html"><span class="ticon" aria-hidden="true">📘</span><span class="ttext"><strong>Text to Word</strong><small>Convert plain text into a Word document you can open and edit.</small></span></a></li>
+<li class="tcard" style="--h:210;--h2:255;--d:700ms"><a href="word-to-text.html"><span class="ticon" aria-hidden="true">📘</span><span class="ttext"><strong>Word to Text</strong><small>Extract the plain text from a Word document.</small></span></a></li>
+<li class="tcard" style="--h:216;--h2:261;--d:735ms"><a href="document-viewer.html"><span class="ticon" aria-hidden="true">📄</span><span class="ttext"><strong>Document Viewer</strong><small>Open and read documents right in your browser without installing anything.</small></span></a></li>
+<li class="tcard" style="--h:194;--h2:239;--d:770ms"><a href="document-metadata-viewer.html"><span class="ticon" aria-hidden="true">ℹ️</span><span class="ttext"><strong>Document Metadata Viewer</strong><small>See the hidden details stored in a document, such as its title, author and creation date.</small></span></a></li>
+<li class="tcard" style="--h:211;--h2:256;--d:805ms"><a href="file-manager.html"><span class="ticon" aria-hidden="true">📁</span><span class="ttext"><strong>File Manager</strong><small>Browse, rename and organise the files you have worked with on this site.</small></span></a></li>
+<li class="tcard" style="--h:172;--h2:217;--d:840ms"><a href="recent-files.html"><span class="ticon" aria-hidden="true">🕘</span><span class="ttext"><strong>Recent Files</strong><small>Quickly find the files you worked with most recently on this site.</small></span></a></li>
+<li class="tcard" style="--h:168;--h2:213;--d:840ms"><a href="favorite-files.html"><span class="ticon" aria-hidden="true">⭐</span><span class="ttext"><strong>Favorite Files</strong><small>Keep your most-used files in one list so you can open them fast.</small></span></a></li>
+<li class="tcard" style="--h:165;--h2:210;--d:840ms"><a href="share-pdf.html"><span class="ticon" aria-hidden="true">🔗</span><span class="ttext"><strong>Share PDF</strong><small>Send a PDF to someone else from your device using your usual sharing options.</small></span></a></li>
+<li class="tcard" style="--h:214;--h2:259;--d:840ms"><a href="print-pdf.html"><span class="ticon" aria-hidden="true">🖨️</span><span class="ttext"><strong>Print PDF</strong><small>Send a PDF to your printer, or save it as a printed copy.</small></span></a></li>
 </ul><h2 id="cat-ocr-and-scanner"><a href="category-ocr-and-scanner.html" style="color:inherit;text-decoration:none">OCR and Scanner</a></h2>
 <p>Scan paper with your camera and read text out of images and scanned PDFs.</p>
 <ul class="toolgrid">
-<li><a href="image-to-text-ocr.html">Image to Text (OCR)</a><small>Read text out of any image, on-device.</small></li>
-<li><a href="pdf-to-text-ocr.html">PDF to Text (OCR)</a><small>Read scanned PDF pages as text.</small></li>
-<li><a href="document-scanner.html">Document Scanner</a><small>Scan paper with your camera into a PDF.</small></li>
-<li><a href="qr-code-scanner.html">QR Code Scanner</a><small>Scan QR codes with your camera.</small></li>
-<li><a href="ocr-table-extractor.html">OCR Table Extractor</a><small>Read tables from images into text.</small></li>
-<li><a href="batch-ocr.html">Batch OCR</a><small>Read text from many images at once.</small></li>
-<li><a href="advanced-pdf-ocr.html">Advanced PDF OCR</a><small>Read scanned PDFs as text with on-device recognition.</small></li>
-<li><a href="ocr-to-docx.html">OCR to DOCX</a><small>Turn scanned pages into a Word file.</small></li>
-<li><a href="ocr-to-searchable-pdf.html">OCR to Searchable PDF</a><small>Make scanned PDFs text-searchable.</small></li>
-<li><a href="advanced-table-recognition.html">Advanced Table Recognition</a><small>Recognise tables from scans and turn them into rows and columns.</small></li>
+<li class="tcard" style="--h:283;--h2:328;--d:0ms"><a href="image-to-text-ocr.html"><span class="ticon" aria-hidden="true">🔍</span><span class="ttext"><strong>Image to Text (OCR)</strong><small>Read text out of any image, on-device.</small></span></a></li>
+<li class="tcard" style="--h:311;--h2:356;--d:35ms"><a href="pdf-to-text-ocr.html"><span class="ticon" aria-hidden="true">🔍</span><span class="ttext"><strong>PDF to Text (OCR)</strong><small>Read scanned PDF pages as text.</small></span></a></li>
+<li class="tcard" style="--h:317;--h2:2;--d:70ms"><a href="document-scanner.html"><span class="ticon" aria-hidden="true">📷</span><span class="ttext"><strong>Document Scanner</strong><small>Scan paper with your camera into a PDF.</small></span></a></li>
+<li class="tcard" style="--h:310;--h2:355;--d:105ms"><a href="qr-code-scanner.html"><span class="ticon" aria-hidden="true">🔲</span><span class="ttext"><strong>QR Code Scanner</strong><small>Scan QR codes with your camera.</small></span></a></li>
+<li class="tcard" style="--h:283;--h2:328;--d:140ms"><a href="ocr-table-extractor.html"><span class="ticon" aria-hidden="true">📤</span><span class="ttext"><strong>OCR Table Extractor</strong><small>Read tables from images into text.</small></span></a></li>
+<li class="tcard" style="--h:294;--h2:339;--d:175ms"><a href="batch-ocr.html"><span class="ticon" aria-hidden="true">📦</span><span class="ttext"><strong>Batch OCR</strong><small>Read text from many images at once.</small></span></a></li>
+<li class="tcard" style="--h:301;--h2:346;--d:210ms"><a href="advanced-pdf-ocr.html"><span class="ticon" aria-hidden="true">🔍</span><span class="ttext"><strong>Advanced PDF OCR</strong><small>Read scanned PDFs as text with on-device recognition.</small></span></a></li>
+<li class="tcard" style="--h:290;--h2:335;--d:245ms"><a href="ocr-to-docx.html"><span class="ticon" aria-hidden="true">🔍</span><span class="ttext"><strong>OCR to DOCX</strong><small>Turn scanned pages into a Word file.</small></span></a></li>
+<li class="tcard" style="--h:327;--h2:12;--d:280ms"><a href="ocr-to-searchable-pdf.html"><span class="ticon" aria-hidden="true">🔍</span><span class="ttext"><strong>OCR to Searchable PDF</strong><small>Make scanned PDFs text-searchable.</small></span></a></li>
+<li class="tcard" style="--h:287;--h2:332;--d:315ms"><a href="advanced-table-recognition.html"><span class="ticon" aria-hidden="true">📊</span><span class="ttext"><strong>Advanced Table Recognition</strong><small>Recognise tables from scans and turn them into rows and columns.</small></span></a></li>
 </ul><h2 id="cat-file-converters"><a href="category-file-converters.html" style="color:inherit;text-decoration:none">File Converters</a></h2>
 <p>Convert between common file formats — spreadsheets, data files, archives and more.</p>
 <ul class="toolgrid">
-<li><a href="csv-to-xlsx.html">CSV to XLSX</a><small>Convert CSV files to Excel spreadsheets.</small></li>
-<li><a href="xlsx-to-csv.html">XLSX to CSV</a><small>Convert Excel files to CSV format.</small></li>
-<li><a href="pptx-to-pdf.html">PPTX to PDF</a><small>Convert PowerPoint files to PDF.</small></li>
-<li><a href="json-formatter.html">JSON Formatter</a><small>Pretty-print and validate JSON text.</small></li>
-<li><a href="xml-formatter.html">XML Formatter</a><small>Pretty-print and validate XML text.</small></li>
-<li><a href="pdf-metadata-viewer.html">PDF Metadata Viewer</a><small>See title, author and details of a PDF.</small></li>
-<li><a href="pdf-page-counter.html">PDF Page Counter</a><small>Count the pages in any PDF instantly.</small></li>
-<li><a href="file-size-calculator.html">File Size Calculator</a><small>Check file sizes and totals at a glance.</small></li>
-<li><a href="pdf-thumbnail-generator.html">PDF Thumbnail Generator</a><small>Make thumbnail images from PDF pages.</small></li>
-<li><a href="xlsx-to-pdf.html">XLSX to PDF</a><small>Convert Excel sheets to PDF.</small></li>
-<li><a href="pdf-table-to-xlsx.html">PDF Table to XLSX</a><small>Export PDF tables to Excel.</small></li>
-<li><a href="batch-file-conversion.html">Batch File Conversion</a><small>Convert many files in one batch.</small></li>
-<li><a href="advanced-csv-editor.html">Advanced CSV Editor</a><small>Edit CSV data in a smart table view.</small></li>
-<li><a href="zip-file-creator.html">ZIP File Creator</a><small>Pack files into a ZIP archive.</small></li>
+<li class="tcard" style="--h:21;--h2:66;--d:0ms"><a href="csv-to-xlsx.html"><span class="ticon" aria-hidden="true">📗</span><span class="ttext"><strong>CSV to XLSX</strong><small>Convert CSV files to Excel spreadsheets.</small></span></a></li>
+<li class="tcard" style="--h:11;--h2:56;--d:35ms"><a href="xlsx-to-csv.html"><span class="ticon" aria-hidden="true">📗</span><span class="ttext"><strong>XLSX to CSV</strong><small>Convert Excel files to CSV format.</small></span></a></li>
+<li class="tcard" style="--h:2;--h2:47;--d:70ms"><a href="pptx-to-pdf.html"><span class="ticon" aria-hidden="true">📊</span><span class="ttext"><strong>PPTX to PDF</strong><small>Convert PowerPoint files to PDF.</small></span></a></li>
+<li class="tcard" style="--h:8;--h2:53;--d:105ms"><a href="json-formatter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>JSON Formatter</strong><small>Pretty-print and validate JSON text.</small></span></a></li>
+<li class="tcard" style="--h:27;--h2:72;--d:140ms"><a href="xml-formatter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>XML Formatter</strong><small>Pretty-print and validate XML text.</small></span></a></li>
+<li class="tcard" style="--h:24;--h2:69;--d:175ms"><a href="pdf-metadata-viewer.html"><span class="ticon" aria-hidden="true">ℹ️</span><span class="ttext"><strong>PDF Metadata Viewer</strong><small>See title, author and details of a PDF.</small></span></a></li>
+<li class="tcard" style="--h:21;--h2:66;--d:210ms"><a href="pdf-page-counter.html"><span class="ticon" aria-hidden="true">🎂</span><span class="ttext"><strong>PDF Page Counter</strong><small>Count the pages in any PDF instantly.</small></span></a></li>
+<li class="tcard" style="--h:52;--h2:97;--d:245ms"><a href="file-size-calculator.html"><span class="ticon" aria-hidden="true">🧮</span><span class="ttext"><strong>File Size Calculator</strong><small>Check file sizes and totals at a glance.</small></span></a></li>
+<li class="tcard" style="--h:41;--h2:86;--d:280ms"><a href="pdf-thumbnail-generator.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>PDF Thumbnail Generator</strong><small>Make thumbnail images from PDF pages.</small></span></a></li>
+<li class="tcard" style="--h:2;--h2:47;--d:315ms"><a href="xlsx-to-pdf.html"><span class="ticon" aria-hidden="true">📗</span><span class="ttext"><strong>XLSX to PDF</strong><small>Convert Excel sheets to PDF.</small></span></a></li>
+<li class="tcard" style="--h:33;--h2:78;--d:350ms"><a href="pdf-table-to-xlsx.html"><span class="ticon" aria-hidden="true">📗</span><span class="ttext"><strong>PDF Table to XLSX</strong><small>Export PDF tables to Excel.</small></span></a></li>
+<li class="tcard" style="--h:39;--h2:84;--d:385ms"><a href="batch-file-conversion.html"><span class="ticon" aria-hidden="true">📦</span><span class="ttext"><strong>Batch File Conversion</strong><small>Convert many files in one batch.</small></span></a></li>
+<li class="tcard" style="--h:11;--h2:56;--d:420ms"><a href="advanced-csv-editor.html"><span class="ticon" aria-hidden="true">📗</span><span class="ttext"><strong>Advanced CSV Editor</strong><small>Edit CSV data in a smart table view.</small></span></a></li>
+<li class="tcard" style="--h:26;--h2:71;--d:455ms"><a href="zip-file-creator.html"><span class="ticon" aria-hidden="true">🗜️</span><span class="ttext"><strong>ZIP File Creator</strong><small>Pack files into a ZIP archive.</small></span></a></li>
 </ul><h2 id="cat-advanced-pdf-tools"><a href="category-advanced-pdf-tools.html" style="color:inherit;text-decoration:none">Advanced PDF Tools</a></h2>
 <p>Deeper PDF work — signatures, forms, bookmarks, batch jobs and page-level control, all in the browser.</p>
 <ul class="toolgrid">
-<li><a href="pdf-text-editor.html">PDF Text Editor</a><small>Edit text directly inside a PDF.</small></li>
-<li><a href="pdf-signature.html">PDF Signature</a><small>Sign PDFs with your signature.</small></li>
-<li><a href="pdf-redaction.html">PDF Redaction</a><small>Black out sensitive text in a PDF before you share it.</small></li>
-<li><a href="pdf-form-filler.html">PDF Form Filler</a><small>Fill in PDF forms on your device.</small></li>
-<li><a href="pdf-header-footer.html">PDF Header &amp; Footer</a><small>Add headers and footers to PDFs.</small></li>
-<li><a href="pdf-bookmark-manager.html">PDF Bookmark Manager</a><small>Add and organise bookmarks in a PDF.</small></li>
-<li><a href="pdf-page-size-converter.html">PDF Page Size Converter</a><small>Change PDF pages to A4, Letter and more.</small></li>
-<li><a href="pdf-flatten.html">PDF Flatten</a><small>Flatten forms and layers into one page.</small></li>
-<li><a href="pdf-attachment-inspector.html">PDF Attachment Inspector</a><small>List files attached inside a PDF.</small></li>
-<li><a href="pdf-compare-pages.html">PDF Compare Pages</a><small>Compare pages between two PDFs.</small></li>
-<li><a href="pdf-batch-merger.html">PDF Batch Merger</a><small>Merge many PDFs in one batch.</small></li>
-<li><a href="pdf-batch-splitter.html">PDF Batch Splitter</a><small>Split many PDFs in one batch.</small></li>
-<li><a href="pdf-bates-numbering.html">PDF Bates Numbering</a><small>Stamp Bates numbers for legal review.</small></li>
-<li><a href="pdf-redaction-audit.html">PDF Redaction Audit</a><small>Audit a PDF to confirm redactions hold.</small></li>
-<li><a href="pdf-workflow-automation.html">PDF Workflow Automation</a><small>Chain PDF steps into one saved workflow.</small></li>
+<li class="tcard" style="--h:235;--h2:280;--d:0ms"><a href="pdf-text-editor.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>PDF Text Editor</strong><small>Edit text directly inside a PDF.</small></span></a></li>
+<li class="tcard" style="--h:269;--h2:314;--d:35ms"><a href="pdf-signature.html"><span class="ticon" aria-hidden="true">✍️</span><span class="ttext"><strong>PDF Signature</strong><small>Sign PDFs with your signature.</small></span></a></li>
+<li class="tcard" style="--h:287;--h2:332;--d:70ms"><a href="pdf-redaction.html"><span class="ticon" aria-hidden="true">⬛</span><span class="ttext"><strong>PDF Redaction</strong><small>Black out sensitive text in a PDF before you share it.</small></span></a></li>
+<li class="tcard" style="--h:264;--h2:309;--d:105ms"><a href="pdf-form-filler.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>PDF Form Filler</strong><small>Fill in PDF forms on your device.</small></span></a></li>
+<li class="tcard" style="--h:241;--h2:286;--d:140ms"><a href="pdf-header-footer.html"><span class="ticon" aria-hidden="true">📄</span><span class="ttext"><strong>PDF Header &amp; Footer</strong><small>Add headers and footers to PDFs.</small></span></a></li>
+<li class="tcard" style="--h:288;--h2:333;--d:175ms"><a href="pdf-bookmark-manager.html"><span class="ticon" aria-hidden="true">🔖</span><span class="ttext"><strong>PDF Bookmark Manager</strong><small>Add and organise bookmarks in a PDF.</small></span></a></li>
+<li class="tcard" style="--h:235;--h2:280;--d:210ms"><a href="pdf-page-size-converter.html"><span class="ticon" aria-hidden="true">🎂</span><span class="ttext"><strong>PDF Page Size Converter</strong><small>Change PDF pages to A4, Letter and more.</small></span></a></li>
+<li class="tcard" style="--h:245;--h2:290;--d:245ms"><a href="pdf-flatten.html"><span class="ticon" aria-hidden="true">📏</span><span class="ttext"><strong>PDF Flatten</strong><small>Flatten forms and layers into one page.</small></span></a></li>
+<li class="tcard" style="--h:247;--h2:292;--d:280ms"><a href="pdf-attachment-inspector.html"><span class="ticon" aria-hidden="true">📎</span><span class="ttext"><strong>PDF Attachment Inspector</strong><small>List files attached inside a PDF.</small></span></a></li>
+<li class="tcard" style="--h:247;--h2:292;--d:315ms"><a href="pdf-compare-pages.html"><span class="ticon" aria-hidden="true">⚖️</span><span class="ttext"><strong>PDF Compare Pages</strong><small>Compare pages between two PDFs.</small></span></a></li>
+<li class="tcard" style="--h:236;--h2:281;--d:350ms"><a href="pdf-batch-merger.html"><span class="ticon" aria-hidden="true">🧩</span><span class="ttext"><strong>PDF Batch Merger</strong><small>Merge many PDFs in one batch.</small></span></a></li>
+<li class="tcard" style="--h:275;--h2:320;--d:385ms"><a href="pdf-batch-splitter.html"><span class="ticon" aria-hidden="true">✂️</span><span class="ttext"><strong>PDF Batch Splitter</strong><small>Split many PDFs in one batch.</small></span></a></li>
+<li class="tcard" style="--h:272;--h2:317;--d:420ms"><a href="pdf-bates-numbering.html"><span class="ticon" aria-hidden="true">🔢</span><span class="ttext"><strong>PDF Bates Numbering</strong><small>Stamp Bates numbers for legal review.</small></span></a></li>
+<li class="tcard" style="--h:241;--h2:286;--d:455ms"><a href="pdf-redaction-audit.html"><span class="ticon" aria-hidden="true">⬛</span><span class="ttext"><strong>PDF Redaction Audit</strong><small>Audit a PDF to confirm redactions hold.</small></span></a></li>
+<li class="tcard" style="--h:249;--h2:294;--d:490ms"><a href="pdf-workflow-automation.html"><span class="ticon" aria-hidden="true">⚙️</span><span class="ttext"><strong>PDF Workflow Automation</strong><small>Chain PDF steps into one saved workflow.</small></span></a></li>
 </ul><h2 id="cat-calculators-math"><a href="category-calculators-math.html" style="color:inherit;text-decoration:none">Calculators &amp; Math</a></h2>
 <p>Quick calculators for percentages, loans, units, dates, health and everyday maths.</p>
 <ul class="toolgrid">
-<li><a href="bmi-calculator.html">BMI Calculator</a><small>Work out your Body Mass Index and healthy weight range.</small></li>
-<li><a href="unit-converter.html">Unit Converter</a><small>Convert length, weight, temperature, volume, area and speed.</small></li>
-<li><a href="scientific-calculator.html">Scientific Calculator</a><small>Perform advanced scientific calculations.</small></li>
-<li><a href="percentage-calculator.html">Percentage Calculator</a><small>Calculate percentages quickly.</small></li>
-<li><a href="discount-calculator.html">Discount Calculator</a><small>Work out the price after a discount.</small></li>
-<li><a href="tax-calculator.html">Tax Calculator</a><small>Calculate tax on any amount.</small></li>
-<li><a href="tip-calculator.html">Tip Calculator</a><small>Work out a fair tip.</small></li>
-<li><a href="split-bill-calculator.html">Split Bill Calculator</a><small>Split a bill fairly between people.</small></li>
-<li><a href="average-calculator.html">Average Calculator</a><small>Calculate the average of numbers.</small></li>
-<li><a href="ratio-calculator.html">Ratio Calculator</a><small>Work out ratios between numbers.</small></li>
-<li><a href="fraction-calculator.html">Fraction Calculator</a><small>Calculate with fractions.</small></li>
-<li><a href="age-calculator.html">Age Calculator</a><small>Work out an age from a birth date.</small></li>
-<li><a href="date-difference-calculator.html">Date Difference Calculator</a><small>Find the difference between two dates.</small></li>
-<li><a href="time-duration-calculator.html">Time Duration Calculator</a><small>Calculate the duration between two times.</small></li>
-<li><a href="speed-calculator.html">Speed Calculator</a><small>Calculate speed from distance and time.</small></li>
-<li><a href="fuel-consumption-calculator.html">Fuel Consumption Calculator</a><small>Work out fuel consumption for a trip.</small></li>
-<li><a href="electricity-cost-calculator.html">Electricity Cost Calculator</a><small>Estimate your electricity cost.</small></li>
-<li><a href="unit-price-calculator.html">Unit Price Calculator</a><small>Compare prices per unit.</small></li>
-<li><a href="loan-repayment-calculator.html">Loan Repayment Calculator</a><small>Work out loan repayments.</small></li>
-<li><a href="compound-interest-calculator.html">Compound Interest Calculator</a><small>Calculate compound interest growth.</small></li>
-<li><a href="profit-loss-calculator.html">Profit Loss Calculator</a><small>Work out profit or loss on a sale.</small></li>
-<li><a href="break-even-calculator.html">Break Even Calculator</a><small>Find the break-even point for a business.</small></li>
+<li class="tcard" style="--h:182;--h2:227;--d:0ms"><a href="bmi-calculator.html"><span class="ticon" aria-hidden="true">❤️</span><span class="ttext"><strong>BMI Calculator</strong><small>Work out your Body Mass Index and healthy weight range.</small></span></a></li>
+<li class="tcard" style="--h:168;--h2:213;--d:35ms"><a href="unit-converter.html"><span class="ticon" aria-hidden="true">📏</span><span class="ttext"><strong>Unit Converter</strong><small>Convert length, weight, temperature, volume, area and speed.</small></span></a></li>
+<li class="tcard" style="--h:198;--h2:243;--d:70ms"><a href="scientific-calculator.html"><span class="ticon" aria-hidden="true">🧮</span><span class="ttext"><strong>Scientific Calculator</strong><small>Perform advanced scientific calculations.</small></span></a></li>
+<li class="tcard" style="--h:155;--h2:200;--d:105ms"><a href="percentage-calculator.html"><span class="ticon" aria-hidden="true">％</span><span class="ttext"><strong>Percentage Calculator</strong><small>Calculate percentages quickly.</small></span></a></li>
+<li class="tcard" style="--h:171;--h2:216;--d:140ms"><a href="discount-calculator.html"><span class="ticon" aria-hidden="true">🏷️</span><span class="ttext"><strong>Discount Calculator</strong><small>Work out the price after a discount.</small></span></a></li>
+<li class="tcard" style="--h:146;--h2:191;--d:175ms"><a href="tax-calculator.html"><span class="ticon" aria-hidden="true">🧾</span><span class="ttext"><strong>Tax Calculator</strong><small>Calculate tax on any amount.</small></span></a></li>
+<li class="tcard" style="--h:174;--h2:219;--d:210ms"><a href="tip-calculator.html"><span class="ticon" aria-hidden="true">💸</span><span class="ttext"><strong>Tip Calculator</strong><small>Work out a fair tip.</small></span></a></li>
+<li class="tcard" style="--h:192;--h2:237;--d:245ms"><a href="split-bill-calculator.html"><span class="ticon" aria-hidden="true">✂️</span><span class="ttext"><strong>Split Bill Calculator</strong><small>Split a bill fairly between people.</small></span></a></li>
+<li class="tcard" style="--h:181;--h2:226;--d:280ms"><a href="average-calculator.html"><span class="ticon" aria-hidden="true">➗</span><span class="ttext"><strong>Average Calculator</strong><small>Calculate the average of numbers.</small></span></a></li>
+<li class="tcard" style="--h:151;--h2:196;--d:315ms"><a href="ratio-calculator.html"><span class="ticon" aria-hidden="true">➗</span><span class="ttext"><strong>Ratio Calculator</strong><small>Work out ratios between numbers.</small></span></a></li>
+<li class="tcard" style="--h:182;--h2:227;--d:350ms"><a href="fraction-calculator.html"><span class="ticon" aria-hidden="true">➗</span><span class="ttext"><strong>Fraction Calculator</strong><small>Calculate with fractions.</small></span></a></li>
+<li class="tcard" style="--h:186;--h2:231;--d:385ms"><a href="age-calculator.html"><span class="ticon" aria-hidden="true">🎂</span><span class="ttext"><strong>Age Calculator</strong><small>Work out an age from a birth date.</small></span></a></li>
+<li class="tcard" style="--h:162;--h2:207;--d:420ms"><a href="date-difference-calculator.html"><span class="ticon" aria-hidden="true">🧮</span><span class="ttext"><strong>Date Difference Calculator</strong><small>Find the difference between two dates.</small></span></a></li>
+<li class="tcard" style="--h:170;--h2:215;--d:455ms"><a href="time-duration-calculator.html"><span class="ticon" aria-hidden="true">➗</span><span class="ttext"><strong>Time Duration Calculator</strong><small>Calculate the duration between two times.</small></span></a></li>
+<li class="tcard" style="--h:171;--h2:216;--d:490ms"><a href="speed-calculator.html"><span class="ticon" aria-hidden="true">🚀</span><span class="ttext"><strong>Speed Calculator</strong><small>Calculate speed from distance and time.</small></span></a></li>
+<li class="tcard" style="--h:194;--h2:239;--d:525ms"><a href="fuel-consumption-calculator.html"><span class="ticon" aria-hidden="true">⛽</span><span class="ttext"><strong>Fuel Consumption Calculator</strong><small>Work out fuel consumption for a trip.</small></span></a></li>
+<li class="tcard" style="--h:159;--h2:204;--d:560ms"><a href="electricity-cost-calculator.html"><span class="ticon" aria-hidden="true">⚡</span><span class="ttext"><strong>Electricity Cost Calculator</strong><small>Estimate your electricity cost.</small></span></a></li>
+<li class="tcard" style="--h:193;--h2:238;--d:595ms"><a href="unit-price-calculator.html"><span class="ticon" aria-hidden="true">🧮</span><span class="ttext"><strong>Unit Price Calculator</strong><small>Compare prices per unit.</small></span></a></li>
+<li class="tcard" style="--h:198;--h2:243;--d:630ms"><a href="loan-repayment-calculator.html"><span class="ticon" aria-hidden="true">🏦</span><span class="ttext"><strong>Loan Repayment Calculator</strong><small>Work out loan repayments.</small></span></a></li>
+<li class="tcard" style="--h:197;--h2:242;--d:665ms"><a href="compound-interest-calculator.html"><span class="ticon" aria-hidden="true">📈</span><span class="ttext"><strong>Compound Interest Calculator</strong><small>Calculate compound interest growth.</small></span></a></li>
+<li class="tcard" style="--h:163;--h2:208;--d:700ms"><a href="profit-loss-calculator.html"><span class="ticon" aria-hidden="true">📈</span><span class="ttext"><strong>Profit Loss Calculator</strong><small>Work out profit or loss on a sale.</small></span></a></li>
+<li class="tcard" style="--h:160;--h2:205;--d:735ms"><a href="break-even-calculator.html"><span class="ticon" aria-hidden="true">⚖️</span><span class="ttext"><strong>Break Even Calculator</strong><small>Find the break-even point for a business.</small></span></a></li>
 </ul><h2 id="cat-writing-text"><a href="category-writing-text.html" style="color:inherit;text-decoration:none">Writing &amp; Text</a></h2>
 <p>Draft, shorten, expand, summarise and polish text, from emails to essays.</p>
 <ul class="toolgrid">
-<li><a href="typing-speed-test.html">Typing Speed Test</a><small>Test your typing speed and accuracy with timed passages.</small></li>
-<li><a href="ai-email-writer.html">AI Email Writer</a><small>Draft a professional email from your key points, right in your browser.</small></li>
-<li><a href="email-reply-generator.html">Email Reply Generator</a><small>Generate a fitting reply to any email.</small></li>
-<li><a href="grammar-checker.html">Grammar Checker</a><small>Find and fix grammar mistakes in text.</small></li>
-<li><a href="sentence-rewriter.html">Sentence Rewriter</a><small>Rewrite sentences in a fresh, clear way.</small></li>
-<li><a href="paragraph-expander.html">Paragraph Expander</a><small>Expand a short paragraph with more detail.</small></li>
-<li><a href="paragraph-shortener.html">Paragraph Shortener</a><small>Shorten a long paragraph to its essentials.</small></li>
-<li><a href="text-summarizer.html">Text Summarizer</a><small>Get a short summary of any long text.</small></li>
-<li><a href="ai-essay-assistant.html">AI Essay Assistant</a><small>Plan and draft essay text from your topic and notes.</small></li>
-<li><a href="ai-cover-letter-creator.html">AI Cover Letter Creator</a><small>Create a cover letter for a job application.</small></li>
-<li><a href="resume-builder.html">Resume Builder</a><small>Build a professional resume.</small></li>
-<li><a href="resume-formatter.html">Resume Formatter</a><small>Format a resume cleanly and consistently.</small></li>
-<li><a href="job-description-analyzer.html">Job Description Analyzer</a><small>Analyse a job description for key requirements.</small></li>
-<li><a href="professional-bio-generator.html">Professional Bio Generator</a><small>Generate a professional bio about yourself.</small></li>
-<li><a href="social-caption-writer.html">Social Caption Writer</a><small>Write captions for social media posts.</small></li>
-<li><a href="hashtag-generator.html">Hashtag Generator</a><small>Generate hashtags for your posts.</small></li>
-<li><a href="blog-idea-generator.html">Blog Idea Generator</a><small>Generate fresh ideas for blog posts.</small></li>
-<li><a href="blog-outline-creator.html">Blog Outline Creator</a><small>Create an outline for a blog post.</small></li>
-<li><a href="product-description-writer.html">Product Description Writer</a><small>Write attractive descriptions for products.</small></li>
-<li><a href="text-tone-converter.html">Text Tone Converter</a><small>Change the tone of any text.</small></li>
-<li><a href="readability-analyzer.html">Readability Analyzer</a><small>Check how easy a text is to read.</small></li>
-<li><a href="text-case-converter.html">Text Case Converter</a><small>Convert text to UPPERCASE, lowercase, Title Case and more.</small></li>
+<li class="tcard" style="--h:80;--h2:125;--d:0ms"><a href="typing-speed-test.html"><span class="ticon" aria-hidden="true">🚀</span><span class="ttext"><strong>Typing Speed Test</strong><small>Test your typing speed and accuracy with timed passages.</small></span></a></li>
+<li class="tcard" style="--h:80;--h2:125;--d:35ms"><a href="ai-email-writer.html"><span class="ticon" aria-hidden="true">✉️</span><span class="ttext"><strong>AI Email Writer</strong><small>Draft a professional email from your key points, right in your browser.</small></span></a></li>
+<li class="tcard" style="--h:113;--h2:158;--d:70ms"><a href="email-reply-generator.html"><span class="ticon" aria-hidden="true">✉️</span><span class="ttext"><strong>Email Reply Generator</strong><small>Generate a fitting reply to any email.</small></span></a></li>
+<li class="tcard" style="--h:73;--h2:118;--d:105ms"><a href="grammar-checker.html"><span class="ticon" aria-hidden="true">✅</span><span class="ttext"><strong>Grammar Checker</strong><small>Find and fix grammar mistakes in text.</small></span></a></li>
+<li class="tcard" style="--h:70;--h2:115;--d:140ms"><a href="sentence-rewriter.html"><span class="ticon" aria-hidden="true">✏️</span><span class="ttext"><strong>Sentence Rewriter</strong><small>Rewrite sentences in a fresh, clear way.</small></span></a></li>
+<li class="tcard" style="--h:89;--h2:134;--d:175ms"><a href="paragraph-expander.html"><span class="ticon" aria-hidden="true">↔️</span><span class="ttext"><strong>Paragraph Expander</strong><small>Expand a short paragraph with more detail.</small></span></a></li>
+<li class="tcard" style="--h:106;--h2:151;--d:210ms"><a href="paragraph-shortener.html"><span class="ticon" aria-hidden="true">↩️</span><span class="ttext"><strong>Paragraph Shortener</strong><small>Shorten a long paragraph to its essentials.</small></span></a></li>
+<li class="tcard" style="--h:113;--h2:158;--d:245ms"><a href="text-summarizer.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Text Summarizer</strong><small>Get a short summary of any long text.</small></span></a></li>
+<li class="tcard" style="--h:99;--h2:144;--d:280ms"><a href="ai-essay-assistant.html"><span class="ticon" aria-hidden="true">🎓</span><span class="ttext"><strong>AI Essay Assistant</strong><small>Plan and draft essay text from your topic and notes.</small></span></a></li>
+<li class="tcard" style="--h:69;--h2:114;--d:315ms"><a href="ai-cover-letter-creator.html"><span class="ticon" aria-hidden="true">✉️</span><span class="ttext"><strong>AI Cover Letter Creator</strong><small>Create a cover letter for a job application.</small></span></a></li>
+<li class="tcard" style="--h:97;--h2:142;--d:350ms"><a href="resume-builder.html"><span class="ticon" aria-hidden="true">📄</span><span class="ttext"><strong>Resume Builder</strong><small>Build a professional resume.</small></span></a></li>
+<li class="tcard" style="--h:121;--h2:166;--d:385ms"><a href="resume-formatter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Resume Formatter</strong><small>Format a resume cleanly and consistently.</small></span></a></li>
+<li class="tcard" style="--h:78;--h2:123;--d:420ms"><a href="job-description-analyzer.html"><span class="ticon" aria-hidden="true">✍️</span><span class="ttext"><strong>Job Description Analyzer</strong><small>Analyse a job description for key requirements.</small></span></a></li>
+<li class="tcard" style="--h:96;--h2:141;--d:455ms"><a href="professional-bio-generator.html"><span class="ticon" aria-hidden="true">✍️</span><span class="ttext"><strong>Professional Bio Generator</strong><small>Generate a professional bio about yourself.</small></span></a></li>
+<li class="tcard" style="--h:122;--h2:167;--d:490ms"><a href="social-caption-writer.html"><span class="ticon" aria-hidden="true">📸</span><span class="ttext"><strong>Social Caption Writer</strong><small>Write captions for social media posts.</small></span></a></li>
+<li class="tcard" style="--h:112;--h2:157;--d:525ms"><a href="hashtag-generator.html"><span class="ticon" aria-hidden="true">#️⃣</span><span class="ttext"><strong>Hashtag Generator</strong><small>Generate hashtags for your posts.</small></span></a></li>
+<li class="tcard" style="--h:119;--h2:164;--d:560ms"><a href="blog-idea-generator.html"><span class="ticon" aria-hidden="true">📰</span><span class="ttext"><strong>Blog Idea Generator</strong><small>Generate fresh ideas for blog posts.</small></span></a></li>
+<li class="tcard" style="--h:107;--h2:152;--d:595ms"><a href="blog-outline-creator.html"><span class="ticon" aria-hidden="true">📰</span><span class="ttext"><strong>Blog Outline Creator</strong><small>Create an outline for a blog post.</small></span></a></li>
+<li class="tcard" style="--h:123;--h2:168;--d:630ms"><a href="product-description-writer.html"><span class="ticon" aria-hidden="true">✍️</span><span class="ttext"><strong>Product Description Writer</strong><small>Write attractive descriptions for products.</small></span></a></li>
+<li class="tcard" style="--h:104;--h2:149;--d:665ms"><a href="text-tone-converter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Text Tone Converter</strong><small>Change the tone of any text.</small></span></a></li>
+<li class="tcard" style="--h:91;--h2:136;--d:700ms"><a href="readability-analyzer.html"><span class="ticon" aria-hidden="true">✍️</span><span class="ttext"><strong>Readability Analyzer</strong><small>Check how easy a text is to read.</small></span></a></li>
+<li class="tcard" style="--h:124;--h2:169;--d:735ms"><a href="text-case-converter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Text Case Converter</strong><small>Convert text to UPPERCASE, lowercase, Title Case and more.</small></span></a></li>
 </ul><h2 id="cat-audio-media"><a href="category-audio-media.html" style="color:inherit;text-decoration:none">Audio &amp; Media</a></h2>
 <p>Trim, convert and clean audio, video and GIF files in the browser.</p>
 <ul class="toolgrid">
-<li><a href="youtube-thumbnail-downloader.html">YouTube Thumbnail Downloader</a><small>Download all thumbnail sizes of any YouTube video.</small></li>
-<li><a href="audio-trimmer.html">Audio Trimmer</a><small>Trim audio to the part you need.</small></li>
-<li><a href="audio-merger.html">Audio Merger</a><small>Merge several audio files into one.</small></li>
-<li><a href="audio-format-converter.html">Audio Format Converter</a><small>Convert audio to another format.</small></li>
-<li><a href="audio-compressor.html">Audio Compressor</a><small>Compress audio files to save space.</small></li>
-<li><a href="audio-speed-changer.html">Audio Speed Changer</a><small>Change the playback speed of audio.</small></li>
-<li><a href="audio-volume-normalizer.html">Audio Volume Normalizer</a><small>Make audio volume consistent.</small></li>
-<li><a href="audio-noise-reducer.html">Audio Noise Reducer</a><small>Reduce background noise in audio.</small></li>
-<li><a href="audio-equalizer.html">Audio Equalizer</a><small>Adjust audio with an equalizer.</small></li>
-<li><a href="audio-extractor.html">Audio Extractor</a><small>Extract audio from a video file.</small></li>
-<li><a href="video-trimmer.html">Video Trimmer</a><small>Trim video to the part you need.</small></li>
-<li><a href="video-merger.html">Video Merger</a><small>Merge several videos into one.</small></li>
-<li><a href="video-compressor.html">Video Compressor</a><small>Compress video files to save space.</small></li>
-<li><a href="video-format-converter.html">Video Format Converter</a><small>Convert video to another format.</small></li>
-<li><a href="video-to-gif-converter.html">Video to GIF Converter</a><small>Turn a video clip into a GIF.</small></li>
-<li><a href="gif-maker.html">GIF Maker</a><small>Make a GIF from images or video.</small></li>
-<li><a href="gif-compressor.html">GIF Compressor</a><small>Compress GIF files to save space.</small></li>
-<li><a href="video-frame-extractor.html">Video Frame Extractor</a><small>Extract frames from a video.</small></li>
-<li><a href="media-metadata-viewer.html">Media Metadata Viewer</a><small>View metadata inside media files.</small></li>
-<li><a href="subtitle-editor.html">Subtitle Editor</a><small>Edit subtitle files.</small></li>
-<li><a href="subtitle-synchronizer.html">Subtitle Synchronizer</a><small>Fix subtitle timing to match video.</small></li>
+<li class="tcard" style="--h:308;--h2:353;--d:0ms"><a href="youtube-thumbnail-downloader.html"><span class="ticon" aria-hidden="true">📺</span><span class="ttext"><strong>YouTube Thumbnail Downloader</strong><small>Download all thumbnail sizes of any YouTube video.</small></span></a></li>
+<li class="tcard" style="--h:328;--h2:13;--d:35ms"><a href="audio-trimmer.html"><span class="ticon" aria-hidden="true">🎵</span><span class="ttext"><strong>Audio Trimmer</strong><small>Trim audio to the part you need.</small></span></a></li>
+<li class="tcard" style="--h:343;--h2:28;--d:70ms"><a href="audio-merger.html"><span class="ticon" aria-hidden="true">🧩</span><span class="ttext"><strong>Audio Merger</strong><small>Merge several audio files into one.</small></span></a></li>
+<li class="tcard" style="--h:331;--h2:16;--d:105ms"><a href="audio-format-converter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Audio Format Converter</strong><small>Convert audio to another format.</small></span></a></li>
+<li class="tcard" style="--h:317;--h2:2;--d:140ms"><a href="audio-compressor.html"><span class="ticon" aria-hidden="true">🗜️</span><span class="ttext"><strong>Audio Compressor</strong><small>Compress audio files to save space.</small></span></a></li>
+<li class="tcard" style="--h:324;--h2:9;--d:175ms"><a href="audio-speed-changer.html"><span class="ticon" aria-hidden="true">🎵</span><span class="ttext"><strong>Audio Speed Changer</strong><small>Change the playback speed of audio.</small></span></a></li>
+<li class="tcard" style="--h:334;--h2:19;--d:210ms"><a href="audio-volume-normalizer.html"><span class="ticon" aria-hidden="true">🎵</span><span class="ttext"><strong>Audio Volume Normalizer</strong><small>Make audio volume consistent.</small></span></a></li>
+<li class="tcard" style="--h:307;--h2:352;--d:245ms"><a href="audio-noise-reducer.html"><span class="ticon" aria-hidden="true">📺</span><span class="ttext"><strong>Audio Noise Reducer</strong><small>Reduce background noise in audio.</small></span></a></li>
+<li class="tcard" style="--h:318;--h2:3;--d:280ms"><a href="audio-equalizer.html"><span class="ticon" aria-hidden="true">🎵</span><span class="ttext"><strong>Audio Equalizer</strong><small>Adjust audio with an equalizer.</small></span></a></li>
+<li class="tcard" style="--h:290;--h2:335;--d:315ms"><a href="audio-extractor.html"><span class="ticon" aria-hidden="true">📤</span><span class="ttext"><strong>Audio Extractor</strong><small>Extract audio from a video file.</small></span></a></li>
+<li class="tcard" style="--h:328;--h2:13;--d:350ms"><a href="video-trimmer.html"><span class="ticon" aria-hidden="true">🎬</span><span class="ttext"><strong>Video Trimmer</strong><small>Trim video to the part you need.</small></span></a></li>
+<li class="tcard" style="--h:324;--h2:9;--d:385ms"><a href="video-merger.html"><span class="ticon" aria-hidden="true">🧩</span><span class="ttext"><strong>Video Merger</strong><small>Merge several videos into one.</small></span></a></li>
+<li class="tcard" style="--h:333;--h2:18;--d:420ms"><a href="video-compressor.html"><span class="ticon" aria-hidden="true">🗜️</span><span class="ttext"><strong>Video Compressor</strong><small>Compress video files to save space.</small></span></a></li>
+<li class="tcard" style="--h:309;--h2:354;--d:455ms"><a href="video-format-converter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Video Format Converter</strong><small>Convert video to another format.</small></span></a></li>
+<li class="tcard" style="--h:314;--h2:359;--d:490ms"><a href="video-to-gif-converter.html"><span class="ticon" aria-hidden="true">🎞️</span><span class="ttext"><strong>Video to GIF Converter</strong><small>Turn a video clip into a GIF.</small></span></a></li>
+<li class="tcard" style="--h:340;--h2:25;--d:525ms"><a href="gif-maker.html"><span class="ticon" aria-hidden="true">🎞️</span><span class="ttext"><strong>GIF Maker</strong><small>Make a GIF from images or video.</small></span></a></li>
+<li class="tcard" style="--h:323;--h2:8;--d:560ms"><a href="gif-compressor.html"><span class="ticon" aria-hidden="true">🗜️</span><span class="ttext"><strong>GIF Compressor</strong><small>Compress GIF files to save space.</small></span></a></li>
+<li class="tcard" style="--h:339;--h2:24;--d:595ms"><a href="video-frame-extractor.html"><span class="ticon" aria-hidden="true">📤</span><span class="ttext"><strong>Video Frame Extractor</strong><small>Extract frames from a video.</small></span></a></li>
+<li class="tcard" style="--h:290;--h2:335;--d:630ms"><a href="media-metadata-viewer.html"><span class="ticon" aria-hidden="true">ℹ️</span><span class="ttext"><strong>Media Metadata Viewer</strong><small>View metadata inside media files.</small></span></a></li>
+<li class="tcard" style="--h:328;--h2:13;--d:665ms"><a href="subtitle-editor.html"><span class="ticon" aria-hidden="true">💬</span><span class="ttext"><strong>Subtitle Editor</strong><small>Edit subtitle files.</small></span></a></li>
+<li class="tcard" style="--h:316;--h2:1;--d:700ms"><a href="subtitle-synchronizer.html"><span class="ticon" aria-hidden="true">💬</span><span class="ttext"><strong>Subtitle Synchronizer</strong><small>Fix subtitle timing to match video.</small></span></a></li>
 </ul><h2 id="cat-communication-language"><a href="category-communication-language.html" style="color:inherit;text-decoration:none">Communication &amp; Language</a></h2>
 <p>Dictionary help, speech tools and ready-to-send messages for everyday situations.</p>
 <ul class="toolgrid">
-<li><a href="language-detector.html">Language Detector</a><small>Detect which language a text is written in.</small></li>
-<li><a href="dictionary.html">Dictionary</a><small>Look up the meaning of any word.</small></li>
-<li><a href="synonym-finder.html">Synonym Finder</a><small>Find synonyms for any word.</small></li>
-<li><a href="antonym-finder.html">Antonym Finder</a><small>Find antonyms for any word.</small></li>
-<li><a href="vocabulary-builder.html">Vocabulary Builder</a><small>Learn new words and build vocabulary.</small></li>
-<li><a href="pronunciation-guide.html">Pronunciation Guide</a><small>Learn the correct pronunciation of words.</small></li>
-<li><a href="text-to-speech.html">Text to Speech</a><small>Listen to text read aloud.</small></li>
-<li><a href="speech-to-text.html">Speech to Text</a><small>Turn spoken words into written text.</small></li>
-<li><a href="voice-recorder.html">Voice Recorder</a><small>Record your voice on this device.</small></li>
-<li><a href="audio-transcription.html">Audio Transcription</a><small>Turn audio recordings into written text.</small></li>
-<li><a href="meeting-notes-generator.html">Meeting Notes Generator</a><small>Generate clear notes from a meeting.</small></li>
-<li><a href="conversation-summary-generator.html">Conversation Summary Generator</a><small>Summarise a conversation in a few lines.</small></li>
-<li><a href="message-polisher.html">Message Polisher</a><small>Polish a message before you send it.</small></li>
-<li><a href="apology-message-writer.html">Apology Message Writer</a><small>Write a sincere apology message.</small></li>
-<li><a href="invitation-writer.html">Invitation Writer</a><small>Write an invitation for any occasion.</small></li>
-<li><a href="birthday-message-generator.html">Birthday Message Generator</a><small>Generate a warm birthday message.</small></li>
-<li><a href="thank-you-message-writer.html">Thank You Message Writer</a><small>Write a thoughtful thank-you message.</small></li>
-<li><a href="multilingual-text-formatter.html">Multilingual Text Formatter</a><small>Format text that mixes several languages.</small></li>
-<li><a href="name-pronunciation-helper.html">Name Pronunciation Helper</a><small>Learn how to pronounce any name correctly.</small></li>
+<li class="tcard" style="--h:228;--h2:273;--d:0ms"><a href="language-detector.html"><span class="ticon" aria-hidden="true">🎂</span><span class="ttext"><strong>Language Detector</strong><small>Detect which language a text is written in.</small></span></a></li>
+<li class="tcard" style="--h:212;--h2:257;--d:35ms"><a href="dictionary.html"><span class="ticon" aria-hidden="true">📖</span><span class="ttext"><strong>Dictionary</strong><small>Look up the meaning of any word.</small></span></a></li>
+<li class="tcard" style="--h:217;--h2:262;--d:70ms"><a href="synonym-finder.html"><span class="ticon" aria-hidden="true">📖</span><span class="ttext"><strong>Synonym Finder</strong><small>Find synonyms for any word.</small></span></a></li>
+<li class="tcard" style="--h:211;--h2:256;--d:105ms"><a href="antonym-finder.html"><span class="ticon" aria-hidden="true">📖</span><span class="ttext"><strong>Antonym Finder</strong><small>Find antonyms for any word.</small></span></a></li>
+<li class="tcard" style="--h:199;--h2:244;--d:140ms"><a href="vocabulary-builder.html"><span class="ticon" aria-hidden="true">📖</span><span class="ttext"><strong>Vocabulary Builder</strong><small>Learn new words and build vocabulary.</small></span></a></li>
+<li class="tcard" style="--h:219;--h2:264;--d:175ms"><a href="pronunciation-guide.html"><span class="ticon" aria-hidden="true">🗣️</span><span class="ttext"><strong>Pronunciation Guide</strong><small>Learn the correct pronunciation of words.</small></span></a></li>
+<li class="tcard" style="--h:209;--h2:254;--d:210ms"><a href="text-to-speech.html"><span class="ticon" aria-hidden="true">🗣️</span><span class="ttext"><strong>Text to Speech</strong><small>Listen to text read aloud.</small></span></a></li>
+<li class="tcard" style="--h:209;--h2:254;--d:245ms"><a href="speech-to-text.html"><span class="ticon" aria-hidden="true">🗣️</span><span class="ttext"><strong>Speech to Text</strong><small>Turn spoken words into written text.</small></span></a></li>
+<li class="tcard" style="--h:182;--h2:227;--d:280ms"><a href="voice-recorder.html"><span class="ticon" aria-hidden="true">🎙️</span><span class="ttext"><strong>Voice Recorder</strong><small>Record your voice on this device.</small></span></a></li>
+<li class="tcard" style="--h:217;--h2:262;--d:315ms"><a href="audio-transcription.html"><span class="ticon" aria-hidden="true">🎵</span><span class="ttext"><strong>Audio Transcription</strong><small>Turn audio recordings into written text.</small></span></a></li>
+<li class="tcard" style="--h:177;--h2:222;--d:350ms"><a href="meeting-notes-generator.html"><span class="ticon" aria-hidden="true">🗒️</span><span class="ttext"><strong>Meeting Notes Generator</strong><small>Generate clear notes from a meeting.</small></span></a></li>
+<li class="tcard" style="--h:176;--h2:221;--d:385ms"><a href="conversation-summary-generator.html"><span class="ticon" aria-hidden="true">📌</span><span class="ttext"><strong>Conversation Summary Generator</strong><small>Summarise a conversation in a few lines.</small></span></a></li>
+<li class="tcard" style="--h:191;--h2:236;--d:420ms"><a href="message-polisher.html"><span class="ticon" aria-hidden="true">🎂</span><span class="ttext"><strong>Message Polisher</strong><small>Polish a message before you send it.</small></span></a></li>
+<li class="tcard" style="--h:198;--h2:243;--d:455ms"><a href="apology-message-writer.html"><span class="ticon" aria-hidden="true">🎂</span><span class="ttext"><strong>Apology Message Writer</strong><small>Write a sincere apology message.</small></span></a></li>
+<li class="tcard" style="--h:176;--h2:221;--d:490ms"><a href="invitation-writer.html"><span class="ticon" aria-hidden="true">💌</span><span class="ttext"><strong>Invitation Writer</strong><small>Write an invitation for any occasion.</small></span></a></li>
+<li class="tcard" style="--h:194;--h2:239;--d:525ms"><a href="birthday-message-generator.html"><span class="ticon" aria-hidden="true">🎂</span><span class="ttext"><strong>Birthday Message Generator</strong><small>Generate a warm birthday message.</small></span></a></li>
+<li class="tcard" style="--h:214;--h2:259;--d:560ms"><a href="thank-you-message-writer.html"><span class="ticon" aria-hidden="true">🎂</span><span class="ttext"><strong>Thank You Message Writer</strong><small>Write a thoughtful thank-you message.</small></span></a></li>
+<li class="tcard" style="--h:194;--h2:239;--d:595ms"><a href="multilingual-text-formatter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Multilingual Text Formatter</strong><small>Format text that mixes several languages.</small></span></a></li>
+<li class="tcard" style="--h:212;--h2:257;--d:630ms"><a href="name-pronunciation-helper.html"><span class="ticon" aria-hidden="true">🗣️</span><span class="ttext"><strong>Name Pronunciation Helper</strong><small>Learn how to pronounce any name correctly.</small></span></a></li>
 </ul><h2 id="cat-productivity-organization"><a href="category-productivity-organization.html" style="color:inherit;text-decoration:none">Productivity &amp; Organization</a></h2>
 <p>Notes, lists, planners, trackers and timers to keep the day organised.</p>
 <ul class="toolgrid">
-<li><a href="smart-notes.html">Smart Notes</a><small>Write and organise smart notes.</small></li>
-<li><a href="daily-journal.html">Daily Journal</a><small>Keep a daily journal on your device.</small></li>
-<li><a href="todo-list-manager.html">Todo List Manager</a><small>Manage your to-do list.</small></li>
-<li><a href="checklist-creator.html">Checklist Creator</a><small>Create checklists for any task.</small></li>
-<li><a href="shopping-list-manager.html">Shopping List Manager</a><small>Manage your shopping list.</small></li>
-<li><a href="grocery-list-organizer.html">Grocery List Organizer</a><small>Organise your grocery list.</small></li>
-<li><a href="habit-tracker.html">Habit Tracker</a><small>Track your daily habits.</small></li>
-<li><a href="goal-tracker.html">Goal Tracker</a><small>Track progress towards your goals.</small></li>
-<li><a href="daily-planner.html">Daily Planner</a><small>Plan your day, hour by hour.</small></li>
-<li><a href="weekly-planner.html">Weekly Planner</a><small>Plan your whole week ahead.</small></li>
-<li><a href="monthly-planner.html">Monthly Planner</a><small>Plan your month at a glance.</small></li>
-<li><a href="reminder-manager.html">Reminder Manager</a><small>Manage reminders so nothing is forgotten.</small></li>
-<li><a href="pomodoro-timer.html">Pomodoro Timer</a><small>Focus in timed Pomodoro sessions.</small></li>
-<li><a href="focus-session-tracker.html">Focus Session Tracker</a><small>Track your focus sessions over time.</small></li>
-<li><a href="study-planner.html">Study Planner</a><small>Plan your study schedule.</small></li>
-<li><a href="exam-countdown.html">Exam Countdown</a><small>Count down the days to your exam.</small></li>
-<li><a href="project-task-organizer.html">Project Task Organizer</a><small>Organise tasks for a project.</small></li>
-<li><a href="decision-matrix.html">Decision Matrix</a><small>Compare options with a decision matrix.</small></li>
-<li><a href="document-organizer.html">Document Organizer</a><small>Keep your documents organised.</small></li>
-<li><a href="favorites-manager.html">Favorites Manager</a><small>Keep your favourite items in one place.</small></li>
+<li class="tcard" style="--h:219;--h2:264;--d:0ms"><a href="smart-notes.html"><span class="ticon" aria-hidden="true">🗒️</span><span class="ttext"><strong>Smart Notes</strong><small>Write and organise smart notes.</small></span></a></li>
+<li class="tcard" style="--h:254;--h2:299;--d:35ms"><a href="daily-journal.html"><span class="ticon" aria-hidden="true">📔</span><span class="ttext"><strong>Daily Journal</strong><small>Keep a daily journal on your device.</small></span></a></li>
+<li class="tcard" style="--h:226;--h2:271;--d:70ms"><a href="todo-list-manager.html"><span class="ticon" aria-hidden="true">✅</span><span class="ttext"><strong>Todo List Manager</strong><small>Manage your to-do list.</small></span></a></li>
+<li class="tcard" style="--h:259;--h2:304;--d:105ms"><a href="checklist-creator.html"><span class="ticon" aria-hidden="true">✅</span><span class="ttext"><strong>Checklist Creator</strong><small>Create checklists for any task.</small></span></a></li>
+<li class="tcard" style="--h:266;--h2:311;--d:140ms"><a href="shopping-list-manager.html"><span class="ticon" aria-hidden="true">🛒</span><span class="ttext"><strong>Shopping List Manager</strong><small>Manage your shopping list.</small></span></a></li>
+<li class="tcard" style="--h:232;--h2:277;--d:175ms"><a href="grocery-list-organizer.html"><span class="ticon" aria-hidden="true">🗂️</span><span class="ttext"><strong>Grocery List Organizer</strong><small>Organise your grocery list.</small></span></a></li>
+<li class="tcard" style="--h:268;--h2:313;--d:210ms"><a href="habit-tracker.html"><span class="ticon" aria-hidden="true">🎯</span><span class="ttext"><strong>Habit Tracker</strong><small>Track your daily habits.</small></span></a></li>
+<li class="tcard" style="--h:219;--h2:264;--d:245ms"><a href="goal-tracker.html"><span class="ticon" aria-hidden="true">🎯</span><span class="ttext"><strong>Goal Tracker</strong><small>Track progress towards your goals.</small></span></a></li>
+<li class="tcard" style="--h:252;--h2:297;--d:280ms"><a href="daily-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Daily Planner</strong><small>Plan your day, hour by hour.</small></span></a></li>
+<li class="tcard" style="--h:224;--h2:269;--d:315ms"><a href="weekly-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Weekly Planner</strong><small>Plan your whole week ahead.</small></span></a></li>
+<li class="tcard" style="--h:228;--h2:273;--d:350ms"><a href="monthly-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Monthly Planner</strong><small>Plan your month at a glance.</small></span></a></li>
+<li class="tcard" style="--h:255;--h2:300;--d:385ms"><a href="reminder-manager.html"><span class="ticon" aria-hidden="true">🔔</span><span class="ttext"><strong>Reminder Manager</strong><small>Manage reminders so nothing is forgotten.</small></span></a></li>
+<li class="tcard" style="--h:218;--h2:263;--d:420ms"><a href="pomodoro-timer.html"><span class="ticon" aria-hidden="true">🍅</span><span class="ttext"><strong>Pomodoro Timer</strong><small>Focus in timed Pomodoro sessions.</small></span></a></li>
+<li class="tcard" style="--h:217;--h2:262;--d:455ms"><a href="focus-session-tracker.html"><span class="ticon" aria-hidden="true">🎯</span><span class="ttext"><strong>Focus Session Tracker</strong><small>Track your focus sessions over time.</small></span></a></li>
+<li class="tcard" style="--h:233;--h2:278;--d:490ms"><a href="study-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Study Planner</strong><small>Plan your study schedule.</small></span></a></li>
+<li class="tcard" style="--h:220;--h2:265;--d:525ms"><a href="exam-countdown.html"><span class="ticon" aria-hidden="true">🎓</span><span class="ttext"><strong>Exam Countdown</strong><small>Count down the days to your exam.</small></span></a></li>
+<li class="tcard" style="--h:264;--h2:309;--d:560ms"><a href="project-task-organizer.html"><span class="ticon" aria-hidden="true">🗂️</span><span class="ttext"><strong>Project Task Organizer</strong><small>Organise tasks for a project.</small></span></a></li>
+<li class="tcard" style="--h:250;--h2:295;--d:595ms"><a href="decision-matrix.html"><span class="ticon" aria-hidden="true">🧭</span><span class="ttext"><strong>Decision Matrix</strong><small>Compare options with a decision matrix.</small></span></a></li>
+<li class="tcard" style="--h:238;--h2:283;--d:630ms"><a href="document-organizer.html"><span class="ticon" aria-hidden="true">🗂️</span><span class="ttext"><strong>Document Organizer</strong><small>Keep your documents organised.</small></span></a></li>
+<li class="tcard" style="--h:249;--h2:294;--d:665ms"><a href="favorites-manager.html"><span class="ticon" aria-hidden="true">⭐</span><span class="ttext"><strong>Favorites Manager</strong><small>Keep your favourite items in one place.</small></span></a></li>
 </ul><h2 id="cat-money-commerce"><a href="category-money-commerce.html" style="color:inherit;text-decoration:none">Money &amp; Commerce</a></h2>
 <p>Budgets, expenses, invoices, salary and savings tools for home and small business.</p>
 <ul class="toolgrid">
-<li><a href="expense-tracker.html">Expense Tracker</a><small>Track your daily expenses.</small></li>
-<li><a href="income-tracker.html">Income Tracker</a><small>Track your income in one place.</small></li>
-<li><a href="monthly-budget-planner.html">Monthly Budget Planner</a><small>Plan a monthly budget that works.</small></li>
-<li><a href="savings-goal-calculator.html">Savings Goal Calculator</a><small>Work out how to reach a savings goal.</small></li>
-<li><a href="debt-payoff-planner.html">Debt Payoff Planner</a><small>Plan how to pay off debt faster.</small></li>
-<li><a href="subscription-expense-tracker.html">Subscription Expense Tracker</a><small>Track what your subscriptions cost.</small></li>
-<li><a href="bill-payment-checklist.html">Bill Payment Checklist</a><small>Keep a checklist of bills to pay.</small></li>
-<li><a href="receipt-organizer.html">Receipt Organizer</a><small>Organise receipts in one place.</small></li>
-<li><a href="purchase-comparison-calculator.html">Purchase Comparison Calculator</a><small>Compare purchases before you buy.</small></li>
-<li><a href="currency-converter.html">Currency Converter</a><small>Convert between currencies.</small></li>
-<li><a href="exchange-rate-watchlist.html">Exchange Rate Watchlist</a><small>Watch exchange rates you care about.</small></li>
-<li><a href="shopping-budget-calculator.html">Shopping Budget Calculator</a><small>Plan a budget for shopping.</small></li>
-<li><a href="installment-calculator.html">Installment Calculator</a><small>Work out instalment payments.</small></li>
-<li><a href="salary-calculator.html">Salary Calculator</a><small>Calculate take-home salary.</small></li>
-<li><a href="overtime-pay-calculator.html">Overtime Pay Calculator</a><small>Work out overtime pay.</small></li>
-<li><a href="working-hours-calculator.html">Working Hours Calculator</a><small>Calculate total working hours.</small></li>
-<li><a href="commission-calculator.html">Commission Calculator</a><small>Work out commission on a sale.</small></li>
-<li><a href="invoice-creator.html">Invoice Creator</a><small>Create a professional invoice.</small></li>
-<li><a href="quotation-generator.html">Quotation Generator</a><small>Generate a price quotation.</small></li>
-<li><a href="purchase-order-creator.html">Purchase Order Creator</a><small>Create a purchase order.</small></li>
+<li class="tcard" style="--h:139;--h2:184;--d:0ms"><a href="expense-tracker.html"><span class="ticon" aria-hidden="true">🧾</span><span class="ttext"><strong>Expense Tracker</strong><small>Track your daily expenses.</small></span></a></li>
+<li class="tcard" style="--h:133;--h2:178;--d:35ms"><a href="income-tracker.html"><span class="ticon" aria-hidden="true">💵</span><span class="ttext"><strong>Income Tracker</strong><small>Track your income in one place.</small></span></a></li>
+<li class="tcard" style="--h:160;--h2:205;--d:70ms"><a href="monthly-budget-planner.html"><span class="ticon" aria-hidden="true">💰</span><span class="ttext"><strong>Monthly Budget Planner</strong><small>Plan a monthly budget that works.</small></span></a></li>
+<li class="tcard" style="--h:142;--h2:187;--d:105ms"><a href="savings-goal-calculator.html"><span class="ticon" aria-hidden="true">🐷</span><span class="ttext"><strong>Savings Goal Calculator</strong><small>Work out how to reach a savings goal.</small></span></a></li>
+<li class="tcard" style="--h:160;--h2:205;--d:140ms"><a href="debt-payoff-planner.html"><span class="ticon" aria-hidden="true">💳</span><span class="ttext"><strong>Debt Payoff Planner</strong><small>Plan how to pay off debt faster.</small></span></a></li>
+<li class="tcard" style="--h:125;--h2:170;--d:175ms"><a href="subscription-expense-tracker.html"><span class="ticon" aria-hidden="true">🧾</span><span class="ttext"><strong>Subscription Expense Tracker</strong><small>Track what your subscriptions cost.</small></span></a></li>
+<li class="tcard" style="--h:138;--h2:183;--d:210ms"><a href="bill-payment-checklist.html"><span class="ticon" aria-hidden="true">🧾</span><span class="ttext"><strong>Bill Payment Checklist</strong><small>Keep a checklist of bills to pay.</small></span></a></li>
+<li class="tcard" style="--h:134;--h2:179;--d:245ms"><a href="receipt-organizer.html"><span class="ticon" aria-hidden="true">🗂️</span><span class="ttext"><strong>Receipt Organizer</strong><small>Organise receipts in one place.</small></span></a></li>
+<li class="tcard" style="--h:136;--h2:181;--d:280ms"><a href="purchase-comparison-calculator.html"><span class="ticon" aria-hidden="true">⚖️</span><span class="ttext"><strong>Purchase Comparison Calculator</strong><small>Compare purchases before you buy.</small></span></a></li>
+<li class="tcard" style="--h:164;--h2:209;--d:315ms"><a href="currency-converter.html"><span class="ticon" aria-hidden="true">💱</span><span class="ttext"><strong>Currency Converter</strong><small>Convert between currencies.</small></span></a></li>
+<li class="tcard" style="--h:151;--h2:196;--d:350ms"><a href="exchange-rate-watchlist.html"><span class="ticon" aria-hidden="true">💱</span><span class="ttext"><strong>Exchange Rate Watchlist</strong><small>Watch exchange rates you care about.</small></span></a></li>
+<li class="tcard" style="--h:163;--h2:208;--d:385ms"><a href="shopping-budget-calculator.html"><span class="ticon" aria-hidden="true">💰</span><span class="ttext"><strong>Shopping Budget Calculator</strong><small>Plan a budget for shopping.</small></span></a></li>
+<li class="tcard" style="--h:145;--h2:190;--d:420ms"><a href="installment-calculator.html"><span class="ticon" aria-hidden="true">💳</span><span class="ttext"><strong>Installment Calculator</strong><small>Work out instalment payments.</small></span></a></li>
+<li class="tcard" style="--h:138;--h2:183;--d:455ms"><a href="salary-calculator.html"><span class="ticon" aria-hidden="true">💵</span><span class="ttext"><strong>Salary Calculator</strong><small>Calculate take-home salary.</small></span></a></li>
+<li class="tcard" style="--h:116;--h2:161;--d:490ms"><a href="overtime-pay-calculator.html"><span class="ticon" aria-hidden="true">💵</span><span class="ttext"><strong>Overtime Pay Calculator</strong><small>Work out overtime pay.</small></span></a></li>
+<li class="tcard" style="--h:151;--h2:196;--d:525ms"><a href="working-hours-calculator.html"><span class="ticon" aria-hidden="true">🧮</span><span class="ttext"><strong>Working Hours Calculator</strong><small>Calculate total working hours.</small></span></a></li>
+<li class="tcard" style="--h:110;--h2:155;--d:560ms"><a href="commission-calculator.html"><span class="ticon" aria-hidden="true">💵</span><span class="ttext"><strong>Commission Calculator</strong><small>Work out commission on a sale.</small></span></a></li>
+<li class="tcard" style="--h:112;--h2:157;--d:595ms"><a href="invoice-creator.html"><span class="ticon" aria-hidden="true">🎙️</span><span class="ttext"><strong>Invoice Creator</strong><small>Create a professional invoice.</small></span></a></li>
+<li class="tcard" style="--h:127;--h2:172;--d:630ms"><a href="quotation-generator.html"><span class="ticon" aria-hidden="true">🧾</span><span class="ttext"><strong>Quotation Generator</strong><small>Generate a price quotation.</small></span></a></li>
+<li class="tcard" style="--h:143;--h2:188;--d:665ms"><a href="purchase-order-creator.html"><span class="ticon" aria-hidden="true">🛒</span><span class="ttext"><strong>Purchase Order Creator</strong><small>Create a purchase order.</small></span></a></li>
 </ul><h2 id="cat-time-planning"><a href="category-time-planning.html" style="color:inherit;text-decoration:none">Time &amp; Planning</a></h2>
 <p>Clocks, countdowns, calendars, shifts and schedules across time zones.</p>
 <ul class="toolgrid">
-<li><a href="world-clock.html">World Clock</a><small>See the time anywhere in the world.</small></li>
-<li><a href="time-zone-converter.html">Time Zone Converter</a><small>Convert times between time zones.</small></li>
-<li><a href="alarm-manager.html">Alarm Manager</a><small>Manage alarms on this device.</small></li>
-<li><a href="stopwatch.html">Stopwatch</a><small>Time anything with a stopwatch.</small></li>
-<li><a href="countdown-timers.html">Countdown Timers</a><small>Run one or more countdown timers.</small></li>
-<li><a href="calendar-organizer.html">Calendar Organizer</a><small>Organise your calendar and events.</small></li>
-<li><a href="event-countdown.html">Event Countdown</a><small>Count down to any event.</small></li>
-<li><a href="birthday-reminder.html">Birthday Reminder</a><small>Never miss a birthday again.</small></li>
-<li><a href="anniversary-reminder.html">Anniversary Reminder</a><small>Never miss an anniversary again.</small></li>
-<li><a href="travel-countdown.html">Travel Countdown</a><small>Count down to your next trip.</small></li>
-<li><a href="work-shift-planner.html">Work Shift Planner</a><small>Plan work shifts for a team.</small></li>
-<li><a href="attendance-calculator.html">Attendance Calculator</a><small>Calculate attendance rates.</small></li>
-<li><a href="leave-balance-calculator.html">Leave Balance Calculator</a><small>Work out your remaining leave balance.</small></li>
-<li><a href="meeting-time-planner.html">Meeting Time Planner</a><small>Find a meeting time that works for everyone.</small></li>
-<li><a href="date-time-formatter.html">Date Time Formatter</a><small>Format dates and times consistently.</small></li>
-<li><a href="working-day-calculator.html">Working Day Calculator</a><small>Count working days between dates.</small></li>
-<li><a href="deadline-tracker.html">Deadline Tracker</a><small>Track deadlines in one place.</small></li>
-<li><a href="routine-builder.html">Routine Builder</a><small>Build a daily routine that sticks.</small></li>
-<li><a href="sleep-schedule-planner.html">Sleep Schedule Planner</a><small>Plan a healthy sleep schedule.</small></li>
-<li><a href="break-reminder-planner.html">Break Reminder Planner</a><small>Plan reminders to take breaks.</small></li>
+<li class="tcard" style="--h:171;--h2:216;--d:0ms"><a href="world-clock.html"><span class="ticon" aria-hidden="true">🕐</span><span class="ttext"><strong>World Clock</strong><small>See the time anywhere in the world.</small></span></a></li>
+<li class="tcard" style="--h:150;--h2:195;--d:35ms"><a href="time-zone-converter.html"><span class="ticon" aria-hidden="true">🔄</span><span class="ttext"><strong>Time Zone Converter</strong><small>Convert times between time zones.</small></span></a></li>
+<li class="tcard" style="--h:158;--h2:203;--d:70ms"><a href="alarm-manager.html"><span class="ticon" aria-hidden="true">⏰</span><span class="ttext"><strong>Alarm Manager</strong><small>Manage alarms on this device.</small></span></a></li>
+<li class="tcard" style="--h:157;--h2:202;--d:105ms"><a href="stopwatch.html"><span class="ticon" aria-hidden="true">⏱️</span><span class="ttext"><strong>Stopwatch</strong><small>Time anything with a stopwatch.</small></span></a></li>
+<li class="tcard" style="--h:159;--h2:204;--d:140ms"><a href="countdown-timers.html"><span class="ticon" aria-hidden="true">⏳</span><span class="ttext"><strong>Countdown Timers</strong><small>Run one or more countdown timers.</small></span></a></li>
+<li class="tcard" style="--h:158;--h2:203;--d:175ms"><a href="calendar-organizer.html"><span class="ticon" aria-hidden="true">🗂️</span><span class="ttext"><strong>Calendar Organizer</strong><small>Organise your calendar and events.</small></span></a></li>
+<li class="tcard" style="--h:171;--h2:216;--d:210ms"><a href="event-countdown.html"><span class="ticon" aria-hidden="true">⏳</span><span class="ttext"><strong>Event Countdown</strong><small>Count down to any event.</small></span></a></li>
+<li class="tcard" style="--h:144;--h2:189;--d:245ms"><a href="birthday-reminder.html"><span class="ticon" aria-hidden="true">🎂</span><span class="ttext"><strong>Birthday Reminder</strong><small>Never miss a birthday again.</small></span></a></li>
+<li class="tcard" style="--h:179;--h2:224;--d:280ms"><a href="anniversary-reminder.html"><span class="ticon" aria-hidden="true">💍</span><span class="ttext"><strong>Anniversary Reminder</strong><small>Never miss an anniversary again.</small></span></a></li>
+<li class="tcard" style="--h:146;--h2:191;--d:315ms"><a href="travel-countdown.html"><span class="ticon" aria-hidden="true">⏳</span><span class="ttext"><strong>Travel Countdown</strong><small>Count down to your next trip.</small></span></a></li>
+<li class="tcard" style="--h:151;--h2:196;--d:350ms"><a href="work-shift-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Work Shift Planner</strong><small>Plan work shifts for a team.</small></span></a></li>
+<li class="tcard" style="--h:161;--h2:206;--d:385ms"><a href="attendance-calculator.html"><span class="ticon" aria-hidden="true">🧮</span><span class="ttext"><strong>Attendance Calculator</strong><small>Calculate attendance rates.</small></span></a></li>
+<li class="tcard" style="--h:156;--h2:201;--d:420ms"><a href="leave-balance-calculator.html"><span class="ticon" aria-hidden="true">🧮</span><span class="ttext"><strong>Leave Balance Calculator</strong><small>Work out your remaining leave balance.</small></span></a></li>
+<li class="tcard" style="--h:188;--h2:233;--d:455ms"><a href="meeting-time-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Meeting Time Planner</strong><small>Find a meeting time that works for everyone.</small></span></a></li>
+<li class="tcard" style="--h:161;--h2:206;--d:490ms"><a href="date-time-formatter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Date Time Formatter</strong><small>Format dates and times consistently.</small></span></a></li>
+<li class="tcard" style="--h:142;--h2:187;--d:525ms"><a href="working-day-calculator.html"><span class="ticon" aria-hidden="true">🧮</span><span class="ttext"><strong>Working Day Calculator</strong><small>Count working days between dates.</small></span></a></li>
+<li class="tcard" style="--h:142;--h2:187;--d:560ms"><a href="deadline-tracker.html"><span class="ticon" aria-hidden="true">⏰</span><span class="ttext"><strong>Deadline Tracker</strong><small>Track deadlines in one place.</small></span></a></li>
+<li class="tcard" style="--h:180;--h2:225;--d:595ms"><a href="routine-builder.html"><span class="ticon" aria-hidden="true">🔁</span><span class="ttext"><strong>Routine Builder</strong><small>Build a daily routine that sticks.</small></span></a></li>
+<li class="tcard" style="--h:158;--h2:203;--d:630ms"><a href="sleep-schedule-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Sleep Schedule Planner</strong><small>Plan a healthy sleep schedule.</small></span></a></li>
+<li class="tcard" style="--h:171;--h2:216;--d:665ms"><a href="break-reminder-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Break Reminder Planner</strong><small>Plan reminders to take breaks.</small></span></a></li>
 </ul><h2 id="cat-internet-privacy"><a href="category-internet-privacy.html" style="color:inherit;text-decoration:none">Internet &amp; Privacy</a></h2>
 <p>Passwords, hashes, encoders and checkers that keep your accounts and links safer.</p>
 <ul class="toolgrid">
-<li><a href="password-generator.html">Password Generator</a><small>Generate a strong random password.</small></li>
-<li><a href="password-strength-checker.html">Password Strength Checker</a><small>Check how strong a password is.</small></li>
-<li><a href="secure-notes.html">Secure Notes</a><small>Keep private notes locked on-device.</small></li>
-<li><a href="text-encryption-tool.html">Text Encryption Tool</a><small>Encrypt text so only you can read it.</small></li>
-<li><a href="hash-generator.html">Hash Generator</a><small>Generate a hash of any text.</small></li>
-<li><a href="url-encoder-decoder.html">URL Encoder Decoder</a><small>Encode or decode URLs.</small></li>
-<li><a href="base64-encoder-decoder.html">Base64 Encoder Decoder</a><small>Encode or decode Base64 text.</small></li>
-<li><a href="html-entity-encoder.html">HTML Entity Encoder</a><small>Encode HTML entities safely.</small></li>
-<li><a href="regex-tester.html">Regex Tester</a><small>Test regular expressions live.</small></li>
-<li><a href="ip-information-checker.html">IP Information Checker</a><small>Look up information about an IP address.</small></li>
-<li><a href="network-speed-test.html">Network Speed Test</a><small>Test your network speed.</small></li>
-<li><a href="internet-availability-checker.html">Internet Availability Checker</a><small>Check whether you are online.</small></li>
-<li><a href="dns-lookup-tool.html">DNS Lookup Tool</a><small>Look up DNS records for a domain.</small></li>
-<li><a href="website-availability-checker.html">Website Availability Checker</a><small>Check whether a website is up.</small></li>
-<li><a href="link-safety-checker.html">Link Safety Checker</a><small>Check whether a link is safe to open.</small></li>
-<li><a href="file-checksum-verifier.html">File Checksum Verifier</a><small>Verify a file&#x27;s checksum.</small></li>
-<li><a href="text-difference-checker.html">Text Difference Checker</a><small>Compare two texts and see the differences.</small></li>
-<li><a href="duplicate-text-finder.html">Duplicate Text Finder</a><small>Find duplicated text in a document.</small></li>
-<li><a href="clipboard-history-manager.html">Clipboard History Manager</a><small>Keep a history of copied text.</small></li>
-<li><a href="temp-file-cleanup-assistant.html">Temp File Cleanup Assistant</a><small>Find and clean up temporary files.</small></li>
+<li class="tcard" style="--h:205;--h2:250;--d:0ms"><a href="password-generator.html"><span class="ticon" aria-hidden="true">🔐</span><span class="ttext"><strong>Password Generator</strong><small>Generate a strong random password.</small></span></a></li>
+<li class="tcard" style="--h:244;--h2:289;--d:35ms"><a href="password-strength-checker.html"><span class="ticon" aria-hidden="true">🔐</span><span class="ttext"><strong>Password Strength Checker</strong><small>Check how strong a password is.</small></span></a></li>
+<li class="tcard" style="--h:219;--h2:264;--d:70ms"><a href="secure-notes.html"><span class="ticon" aria-hidden="true">🗒️</span><span class="ttext"><strong>Secure Notes</strong><small>Keep private notes locked on-device.</small></span></a></li>
+<li class="tcard" style="--h:205;--h2:250;--d:105ms"><a href="text-encryption-tool.html"><span class="ticon" aria-hidden="true">🛡️</span><span class="ttext"><strong>Text Encryption Tool</strong><small>Encrypt text so only you can read it.</small></span></a></li>
+<li class="tcard" style="--h:240;--h2:285;--d:140ms"><a href="hash-generator.html"><span class="ticon" aria-hidden="true">#️⃣</span><span class="ttext"><strong>Hash Generator</strong><small>Generate a hash of any text.</small></span></a></li>
+<li class="tcard" style="--h:223;--h2:268;--d:175ms"><a href="url-encoder-decoder.html"><span class="ticon" aria-hidden="true">🔗</span><span class="ttext"><strong>URL Encoder Decoder</strong><small>Encode or decode URLs.</small></span></a></li>
+<li class="tcard" style="--h:251;--h2:296;--d:210ms"><a href="base64-encoder-decoder.html"><span class="ticon" aria-hidden="true">🔐</span><span class="ttext"><strong>Base64 Encoder Decoder</strong><small>Encode or decode Base64 text.</small></span></a></li>
+<li class="tcard" style="--h:221;--h2:266;--d:245ms"><a href="html-entity-encoder.html"><span class="ticon" aria-hidden="true">🌐</span><span class="ttext"><strong>HTML Entity Encoder</strong><small>Encode HTML entities safely.</small></span></a></li>
+<li class="tcard" style="--h:254;--h2:299;--d:280ms"><a href="regex-tester.html"><span class="ticon" aria-hidden="true">🔤</span><span class="ttext"><strong>Regex Tester</strong><small>Test regular expressions live.</small></span></a></li>
+<li class="tcard" style="--h:205;--h2:250;--d:315ms"><a href="ip-information-checker.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>IP Information Checker</strong><small>Look up information about an IP address.</small></span></a></li>
+<li class="tcard" style="--h:212;--h2:257;--d:350ms"><a href="network-speed-test.html"><span class="ticon" aria-hidden="true">🚀</span><span class="ttext"><strong>Network Speed Test</strong><small>Test your network speed.</small></span></a></li>
+<li class="tcard" style="--h:235;--h2:280;--d:385ms"><a href="internet-availability-checker.html"><span class="ticon" aria-hidden="true">🌐</span><span class="ttext"><strong>Internet Availability Checker</strong><small>Check whether you are online.</small></span></a></li>
+<li class="tcard" style="--h:226;--h2:271;--d:420ms"><a href="dns-lookup-tool.html"><span class="ticon" aria-hidden="true">🌐</span><span class="ttext"><strong>DNS Lookup Tool</strong><small>Look up DNS records for a domain.</small></span></a></li>
+<li class="tcard" style="--h:238;--h2:283;--d:455ms"><a href="website-availability-checker.html"><span class="ticon" aria-hidden="true">🌐</span><span class="ttext"><strong>Website Availability Checker</strong><small>Check whether a website is up.</small></span></a></li>
+<li class="tcard" style="--h:238;--h2:283;--d:490ms"><a href="link-safety-checker.html"><span class="ticon" aria-hidden="true">🔗</span><span class="ttext"><strong>Link Safety Checker</strong><small>Check whether a link is safe to open.</small></span></a></li>
+<li class="tcard" style="--h:228;--h2:273;--d:525ms"><a href="file-checksum-verifier.html"><span class="ticon" aria-hidden="true">✅</span><span class="ttext"><strong>File Checksum Verifier</strong><small>Verify a file&#x27;s checksum.</small></span></a></li>
+<li class="tcard" style="--h:260;--h2:305;--d:560ms"><a href="text-difference-checker.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Text Difference Checker</strong><small>Compare two texts and see the differences.</small></span></a></li>
+<li class="tcard" style="--h:255;--h2:300;--d:595ms"><a href="duplicate-text-finder.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Duplicate Text Finder</strong><small>Find duplicated text in a document.</small></span></a></li>
+<li class="tcard" style="--h:244;--h2:289;--d:630ms"><a href="clipboard-history-manager.html"><span class="ticon" aria-hidden="true">📋</span><span class="ttext"><strong>Clipboard History Manager</strong><small>Keep a history of copied text.</small></span></a></li>
+<li class="tcard" style="--h:237;--h2:282;--d:665ms"><a href="temp-file-cleanup-assistant.html"><span class="ticon" aria-hidden="true">🧹</span><span class="ttext"><strong>Temp File Cleanup Assistant</strong><small>Find and clean up temporary files.</small></span></a></li>
 </ul><h2 id="cat-data-tables"><a href="category-data-tables.html" style="color:inherit;text-decoration:none">Data &amp; Tables</a></h2>
 <p>Clean, sort, split and generate data: CSV tables, lists, codes and colours.</p>
 <ul class="toolgrid">
-<li><a href="advanced-text-counter.html">Advanced Text Counter</a><small>Count words, characters and lines precisely.</small></li>
-<li><a href="csv-viewer.html">CSV Viewer</a><small>View CSV files as a table.</small></li>
-<li><a href="csv-data-cleaner.html">CSV Data Cleaner</a><small>Clean up messy CSV data.</small></li>
-<li><a href="duplicate-row-remover.html">Duplicate Row Remover</a><small>Remove duplicate rows from data.</small></li>
-<li><a href="column-data-splitter.html">Column Data Splitter</a><small>Split one column into several.</small></li>
-<li><a href="column-data-merger.html">Column Data Merger</a><small>Merge several columns into one.</small></li>
-<li><a href="data-sorting-tool.html">Data Sorting Tool</a><small>Sort data in any order.</small></li>
-<li><a href="data-filter-tool.html">Data Filter Tool</a><small>Filter data to what matters.</small></li>
-<li><a href="random-number-generator.html">Random Number Generator</a><small>Generate random numbers.</small></li>
-<li><a href="random-picker.html">Random Picker</a><small>Pick a random item from a list.</small></li>
-<li><a href="list-shuffler.html">List Shuffler</a><small>Shuffle a list into random order.</small></li>
-<li><a href="qr-code-generator.html">QR Code Generator</a><small>Generate a QR code for any text or link.</small></li>
-<li><a href="barcode-generator.html">Barcode Generator</a><small>Generate a barcode for any value.</small></li>
-<li><a href="barcode-reader.html">Barcode Reader</a><small>Read a barcode from an image.</small></li>
-<li><a href="color-picker.html">Color Picker</a><small>Pick a colour and copy its code.</small></li>
-<li><a href="color-palette-generator.html">Color Palette Generator</a><small>Generate a matching colour palette.</small></li>
-<li><a href="hex-rgb-converter.html">Hex Rgb Converter</a><small>Convert between Hex and RGB colours.</small></li>
-<li><a href="lorem-ipsum-generator.html">Lorem Ipsum Generator</a><small>Generate placeholder Lorem Ipsum text.</small></li>
-<li><a href="markdown-editor.html">Markdown Editor</a><small>Write and preview Markdown.</small></li>
-<li><a href="structured-data-viewer.html">Structured Data Viewer</a><small>View structured data clearly.</small></li>
+<li class="tcard" style="--h:24;--h2:69;--d:0ms"><a href="advanced-text-counter.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Advanced Text Counter</strong><small>Count words, characters and lines precisely.</small></span></a></li>
+<li class="tcard" style="--h:32;--h2:77;--d:35ms"><a href="csv-viewer.html"><span class="ticon" aria-hidden="true">📗</span><span class="ttext"><strong>CSV Viewer</strong><small>View CSV files as a table.</small></span></a></li>
+<li class="tcard" style="--h:63;--h2:108;--d:70ms"><a href="csv-data-cleaner.html"><span class="ticon" aria-hidden="true">📗</span><span class="ttext"><strong>CSV Data Cleaner</strong><small>Clean up messy CSV data.</small></span></a></li>
+<li class="tcard" style="--h:27;--h2:72;--d:105ms"><a href="duplicate-row-remover.html"><span class="ticon" aria-hidden="true">👯</span><span class="ttext"><strong>Duplicate Row Remover</strong><small>Remove duplicate rows from data.</small></span></a></li>
+<li class="tcard" style="--h:60;--h2:105;--d:140ms"><a href="column-data-splitter.html"><span class="ticon" aria-hidden="true">✂️</span><span class="ttext"><strong>Column Data Splitter</strong><small>Split one column into several.</small></span></a></li>
+<li class="tcard" style="--h:42;--h2:87;--d:175ms"><a href="column-data-merger.html"><span class="ticon" aria-hidden="true">🧩</span><span class="ttext"><strong>Column Data Merger</strong><small>Merge several columns into one.</small></span></a></li>
+<li class="tcard" style="--h:31;--h2:76;--d:210ms"><a href="data-sorting-tool.html"><span class="ticon" aria-hidden="true">↕️</span><span class="ttext"><strong>Data Sorting Tool</strong><small>Sort data in any order.</small></span></a></li>
+<li class="tcard" style="--h:57;--h2:102;--d:245ms"><a href="data-filter-tool.html"><span class="ticon" aria-hidden="true">🧹</span><span class="ttext"><strong>Data Filter Tool</strong><small>Filter data to what matters.</small></span></a></li>
+<li class="tcard" style="--h:28;--h2:73;--d:280ms"><a href="random-number-generator.html"><span class="ticon" aria-hidden="true">🎲</span><span class="ttext"><strong>Random Number Generator</strong><small>Generate random numbers.</small></span></a></li>
+<li class="tcard" style="--h:59;--h2:104;--d:315ms"><a href="random-picker.html"><span class="ticon" aria-hidden="true">🎲</span><span class="ttext"><strong>Random Picker</strong><small>Pick a random item from a list.</small></span></a></li>
+<li class="tcard" style="--h:18;--h2:63;--d:350ms"><a href="list-shuffler.html"><span class="ticon" aria-hidden="true">🔀</span><span class="ttext"><strong>List Shuffler</strong><small>Shuffle a list into random order.</small></span></a></li>
+<li class="tcard" style="--h:51;--h2:96;--d:385ms"><a href="qr-code-generator.html"><span class="ticon" aria-hidden="true">🔲</span><span class="ttext"><strong>QR Code Generator</strong><small>Generate a QR code for any text or link.</small></span></a></li>
+<li class="tcard" style="--h:38;--h2:83;--d:420ms"><a href="barcode-generator.html"><span class="ticon" aria-hidden="true">🏷️</span><span class="ttext"><strong>Barcode Generator</strong><small>Generate a barcode for any value.</small></span></a></li>
+<li class="tcard" style="--h:65;--h2:110;--d:455ms"><a href="barcode-reader.html"><span class="ticon" aria-hidden="true">🏷️</span><span class="ttext"><strong>Barcode Reader</strong><small>Read a barcode from an image.</small></span></a></li>
+<li class="tcard" style="--h:65;--h2:110;--d:490ms"><a href="color-picker.html"><span class="ticon" aria-hidden="true">🎨</span><span class="ttext"><strong>Color Picker</strong><small>Pick a colour and copy its code.</small></span></a></li>
+<li class="tcard" style="--h:15;--h2:60;--d:525ms"><a href="color-palette-generator.html"><span class="ticon" aria-hidden="true">🎨</span><span class="ttext"><strong>Color Palette Generator</strong><small>Generate a matching colour palette.</small></span></a></li>
+<li class="tcard" style="--h:34;--h2:79;--d:560ms"><a href="hex-rgb-converter.html"><span class="ticon" aria-hidden="true">🔄</span><span class="ttext"><strong>Hex Rgb Converter</strong><small>Convert between Hex and RGB colours.</small></span></a></li>
+<li class="tcard" style="--h:66;--h2:111;--d:595ms"><a href="lorem-ipsum-generator.html"><span class="ticon" aria-hidden="true">🔡</span><span class="ttext"><strong>Lorem Ipsum Generator</strong><small>Generate placeholder Lorem Ipsum text.</small></span></a></li>
+<li class="tcard" style="--h:12;--h2:57;--d:630ms"><a href="markdown-editor.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Markdown Editor</strong><small>Write and preview Markdown.</small></span></a></li>
+<li class="tcard" style="--h:61;--h2:106;--d:665ms"><a href="structured-data-viewer.html"><span class="ticon" aria-hidden="true">📊</span><span class="ttext"><strong>Structured Data Viewer</strong><small>View structured data clearly.</small></span></a></li>
 </ul><h2 id="cat-home-travel-life"><a href="category-home-travel-life.html" style="color:inherit;text-decoration:none">Home, Travel &amp; Life</a></h2>
 <p>Trip plans, recipes, fitness logs, checklists and household organisers.</p>
 <ul class="toolgrid">
-<li><a href="travel-packing-checklist.html">Travel Packing Checklist</a><small>Make a packing checklist for a trip.</small></li>
-<li><a href="trip-budget-planner.html">Trip Budget Planner</a><small>Plan a budget for a trip.</small></li>
-<li><a href="travel-itinerary-builder.html">Travel Itinerary Builder</a><small>Build an itinerary for your trip.</small></li>
-<li><a href="distance-calculator.html">Distance Calculator</a><small>Calculate the distance between places.</small></li>
-<li><a href="fuel-trip-cost-calculator.html">Fuel Trip Cost Calculator</a><small>Work out fuel costs for a road trip.</small></li>
-<li><a href="recipe-organizer.html">Recipe Organizer</a><small>Organise your recipes in one place.</small></li>
-<li><a href="recipe-scaler.html">Recipe Scaler</a><small>Scale a recipe up or down.</small></li>
-<li><a href="kitchen-measurement-converter.html">Kitchen Measurement Converter</a><small>Convert kitchen measurements.</small></li>
-<li><a href="meal-planner.html">Meal Planner</a><small>Plan meals for the week.</small></li>
-<li><a href="water-intake-tracker.html">Water Intake Tracker</a><small>Track how much water you drink.</small></li>
-<li><a href="fitness-log.html">Fitness Log</a><small>Keep a log of your fitness.</small></li>
-<li><a href="workout-planner.html">Workout Planner</a><small>Plan your workouts.</small></li>
-<li><a href="body-measurement-tracker.html">Body Measurement Tracker</a><small>Track body measurements over time.</small></li>
-<li><a href="clothing-size-converter.html">Clothing Size Converter</a><small>Convert clothing sizes.</small></li>
-<li><a href="home-inventory-manager.html">Home Inventory Manager</a><small>Keep an inventory of things at home.</small></li>
-<li><a href="home-maintenance-planner.html">Home Maintenance Planner</a><small>Plan home maintenance tasks.</small></li>
-<li><a href="cleaning-schedule-planner.html">Cleaning Schedule Planner</a><small>Plan a cleaning schedule.</small></li>
-<li><a href="plant-watering-reminder.html">Plant Watering Reminder</a><small>Get reminded to water your plants.</small></li>
-<li><a href="moving-house-checklist.html">Moving House Checklist</a><small>Make a checklist for moving house.</small></li>
-<li><a href="emergency-contact-organizer.html">Emergency Contact Organizer</a><small>Keep emergency contacts in one place.</small></li>
+<li class="tcard" style="--h:14;--h2:59;--d:0ms"><a href="travel-packing-checklist.html"><span class="ticon" aria-hidden="true">✅</span><span class="ttext"><strong>Travel Packing Checklist</strong><small>Make a packing checklist for a trip.</small></span></a></li>
+<li class="tcard" style="--h:355;--h2:40;--d:35ms"><a href="trip-budget-planner.html"><span class="ticon" aria-hidden="true">💰</span><span class="ttext"><strong>Trip Budget Planner</strong><small>Plan a budget for a trip.</small></span></a></li>
+<li class="tcard" style="--h:7;--h2:52;--d:70ms"><a href="travel-itinerary-builder.html"><span class="ticon" aria-hidden="true">✈️</span><span class="ttext"><strong>Travel Itinerary Builder</strong><small>Build an itinerary for your trip.</small></span></a></li>
+<li class="tcard" style="--h:333;--h2:18;--d:105ms"><a href="distance-calculator.html"><span class="ticon" aria-hidden="true">🧮</span><span class="ttext"><strong>Distance Calculator</strong><small>Calculate the distance between places.</small></span></a></li>
+<li class="tcard" style="--h:340;--h2:25;--d:140ms"><a href="fuel-trip-cost-calculator.html"><span class="ticon" aria-hidden="true">⛽</span><span class="ttext"><strong>Fuel Trip Cost Calculator</strong><small>Work out fuel costs for a road trip.</small></span></a></li>
+<li class="tcard" style="--h:344;--h2:29;--d:175ms"><a href="recipe-organizer.html"><span class="ticon" aria-hidden="true">🗂️</span><span class="ttext"><strong>Recipe Organizer</strong><small>Organise your recipes in one place.</small></span></a></li>
+<li class="tcard" style="--h:12;--h2:57;--d:210ms"><a href="recipe-scaler.html"><span class="ticon" aria-hidden="true">🍳</span><span class="ttext"><strong>Recipe Scaler</strong><small>Scale a recipe up or down.</small></span></a></li>
+<li class="tcard" style="--h:333;--h2:18;--d:245ms"><a href="kitchen-measurement-converter.html"><span class="ticon" aria-hidden="true">🔄</span><span class="ttext"><strong>Kitchen Measurement Converter</strong><small>Convert kitchen measurements.</small></span></a></li>
+<li class="tcard" style="--h:349;--h2:34;--d:280ms"><a href="meal-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Meal Planner</strong><small>Plan meals for the week.</small></span></a></li>
+<li class="tcard" style="--h:323;--h2:8;--d:315ms"><a href="water-intake-tracker.html"><span class="ticon" aria-hidden="true">💧</span><span class="ttext"><strong>Water Intake Tracker</strong><small>Track how much water you drink.</small></span></a></li>
+<li class="tcard" style="--h:323;--h2:8;--d:350ms"><a href="fitness-log.html"><span class="ticon" aria-hidden="true">💪</span><span class="ttext"><strong>Fitness Log</strong><small>Keep a log of your fitness.</small></span></a></li>
+<li class="tcard" style="--h:332;--h2:17;--d:385ms"><a href="workout-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Workout Planner</strong><small>Plan your workouts.</small></span></a></li>
+<li class="tcard" style="--h:8;--h2:53;--d:420ms"><a href="body-measurement-tracker.html"><span class="ticon" aria-hidden="true">📏</span><span class="ttext"><strong>Body Measurement Tracker</strong><small>Track body measurements over time.</small></span></a></li>
+<li class="tcard" style="--h:320;--h2:5;--d:455ms"><a href="clothing-size-converter.html"><span class="ticon" aria-hidden="true">🔄</span><span class="ttext"><strong>Clothing Size Converter</strong><small>Convert clothing sizes.</small></span></a></li>
+<li class="tcard" style="--h:339;--h2:24;--d:490ms"><a href="home-inventory-manager.html"><span class="ticon" aria-hidden="true">🏠</span><span class="ttext"><strong>Home Inventory Manager</strong><small>Keep an inventory of things at home.</small></span></a></li>
+<li class="tcard" style="--h:330;--h2:15;--d:525ms"><a href="home-maintenance-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Home Maintenance Planner</strong><small>Plan home maintenance tasks.</small></span></a></li>
+<li class="tcard" style="--h:337;--h2:22;--d:560ms"><a href="cleaning-schedule-planner.html"><span class="ticon" aria-hidden="true">🗓️</span><span class="ttext"><strong>Cleaning Schedule Planner</strong><small>Plan a cleaning schedule.</small></span></a></li>
+<li class="tcard" style="--h:333;--h2:18;--d:595ms"><a href="plant-watering-reminder.html"><span class="ticon" aria-hidden="true">🔔</span><span class="ttext"><strong>Plant Watering Reminder</strong><small>Get reminded to water your plants.</small></span></a></li>
+<li class="tcard" style="--h:329;--h2:14;--d:630ms"><a href="moving-house-checklist.html"><span class="ticon" aria-hidden="true">✅</span><span class="ttext"><strong>Moving House Checklist</strong><small>Make a checklist for moving house.</small></span></a></li>
+<li class="tcard" style="--h:336;--h2:21;--d:665ms"><a href="emergency-contact-organizer.html"><span class="ticon" aria-hidden="true">🧩</span><span class="ttext"><strong>Emergency Contact Organizer</strong><small>Keep emergency contacts in one place.</small></span></a></li>
 </ul><h2 id="cat-ocr-scan"><a href="category-ocr-scan.html" style="color:inherit;text-decoration:none">OCR &amp; Scan</a></h2>
 <p>Read text out of scanned pages and photos so it can be searched, copied and edited.</p>
 <ul class="toolgrid">
-<li><a href="ocr-pdf.html">OCR PDF</a><small>Turn a scanned or image-based PDF into text you can search and copy by recognising the words on each page.</small></li>
-<li><a href="image-to-text.html">Image to Text</a><small>Extract the written text from a photo or scanned image so you can copy, edit or search it.</small></li>
-<li><a href="extract-tables-pdf.html">Extract Tables</a><small>Pull tables out of a PDF and save them as rows and columns you can use in a spreadsheet.</small></li>
-<li><a href="extract-text-from-pdf.html">Extract Text from PDF</a><small>Copy all the text out of a PDF into plain text you can paste anywhere.</small></li>
-<li><a href="scan-documents.html">Scan Documents</a><small>Use your device camera to capture a paper document as a digital file.</small></li>
-<li><a href="scan-multiple-pages.html">Scan Multiple Pages</a><small>Scan several paper pages in one go and combine them into a single document.</small></li>
-<li><a href="auto-edge-detection.html">Automatic Document Edge Detection</a><small>Find the edges of a document in a photo automatically so the page can be cropped straight.</small></li>
-<li><a href="perspective-correction.html">Perspective Correction</a><small>Straighten a photo of a document taken at an angle so the page looks flat and readable.</small></li>
-<li><a href="scan-to-searchable-pdf.html">Scan to Searchable PDF</a><small>Make a searchable PDF from scanned pages so you can find words inside it later.</small></li>
+<li class="tcard" style="--h:270;--h2:315;--d:0ms"><a href="ocr-pdf.html"><span class="ticon" aria-hidden="true">🔍</span><span class="ttext"><strong>OCR PDF</strong><small>Turn a scanned or image-based PDF into text you can search and copy by recognising the words on each page.</small></span></a></li>
+<li class="tcard" style="--h:271;--h2:316;--d:35ms"><a href="image-to-text.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>Image to Text</strong><small>Extract the written text from a photo or scanned image so you can copy, edit or search it.</small></span></a></li>
+<li class="tcard" style="--h:269;--h2:314;--d:70ms"><a href="extract-tables-pdf.html"><span class="ticon" aria-hidden="true">📤</span><span class="ttext"><strong>Extract Tables</strong><small>Pull tables out of a PDF and save them as rows and columns you can use in a spreadsheet.</small></span></a></li>
+<li class="tcard" style="--h:318;--h2:3;--d:105ms"><a href="extract-text-from-pdf.html"><span class="ticon" aria-hidden="true">📤</span><span class="ttext"><strong>Extract Text from PDF</strong><small>Copy all the text out of a PDF into plain text you can paste anywhere.</small></span></a></li>
+<li class="tcard" style="--h:317;--h2:2;--d:140ms"><a href="scan-documents.html"><span class="ticon" aria-hidden="true">📷</span><span class="ttext"><strong>Scan Documents</strong><small>Use your device camera to capture a paper document as a digital file.</small></span></a></li>
+<li class="tcard" style="--h:287;--h2:332;--d:175ms"><a href="scan-multiple-pages.html"><span class="ticon" aria-hidden="true">📷</span><span class="ttext"><strong>Scan Multiple Pages</strong><small>Scan several paper pages in one go and combine them into a single document.</small></span></a></li>
+<li class="tcard" style="--h:304;--h2:349;--d:210ms"><a href="auto-edge-detection.html"><span class="ticon" aria-hidden="true">📐</span><span class="ttext"><strong>Automatic Document Edge Detection</strong><small>Find the edges of a document in a photo automatically so the page can be cropped straight.</small></span></a></li>
+<li class="tcard" style="--h:274;--h2:319;--d:245ms"><a href="perspective-correction.html"><span class="ticon" aria-hidden="true">📐</span><span class="ttext"><strong>Perspective Correction</strong><small>Straighten a photo of a document taken at an angle so the page looks flat and readable.</small></span></a></li>
+<li class="tcard" style="--h:289;--h2:334;--d:280ms"><a href="scan-to-searchable-pdf.html"><span class="ticon" aria-hidden="true">📷</span><span class="ttext"><strong>Scan to Searchable PDF</strong><small>Make a searchable PDF from scanned pages so you can find words inside it later.</small></span></a></li>
 </ul><h2 id="cat-optimize"><a href="category-optimize.html" style="color:inherit;text-decoration:none">Optimize</a></h2>
 <p>Make PDFs smaller, flatter and easier to share or archive.</p>
 <ul class="toolgrid">
-<li><a href="optimize-pdf.html">Optimize PDF</a><small>Make a PDF file smaller and faster to share by trimming what it does not need.</small></li>
-<li><a href="flatten-pdf.html">Flatten PDF</a><small>Merge all layers, comments and form fields in a PDF into the page itself so nothing can be moved later.</small></li>
-<li><a href="convert-pdf-to-pdfa.html">Convert PDF to PDF/A</a><small>Save a PDF in the PDF/A format made for long-term archiving.</small></li>
-<li><a href="remove-duplicate-pages-pdf.html">Remove Duplicate Pages</a><small>Find and remove repeated pages from a PDF.</small></li>
+<li class="tcard" style="--h:132;--h2:177;--d:0ms"><a href="optimize-pdf.html"><span class="ticon" aria-hidden="true">⚡</span><span class="ttext"><strong>Optimize PDF</strong><small>Make a PDF file smaller and faster to share by trimming what it does not need.</small></span></a></li>
+<li class="tcard" style="--h:149;--h2:194;--d:35ms"><a href="flatten-pdf.html"><span class="ticon" aria-hidden="true">📏</span><span class="ttext"><strong>Flatten PDF</strong><small>Merge all layers, comments and form fields in a PDF into the page itself so nothing can be moved later.</small></span></a></li>
+<li class="tcard" style="--h:145;--h2:190;--d:70ms"><a href="convert-pdf-to-pdfa.html"><span class="ticon" aria-hidden="true">🗄️</span><span class="ttext"><strong>Convert PDF to PDF/A</strong><small>Save a PDF in the PDF/A format made for long-term archiving.</small></span></a></li>
+<li class="tcard" style="--h:172;--h2:217;--d:105ms"><a href="remove-duplicate-pages-pdf.html"><span class="ticon" aria-hidden="true">👯</span><span class="ttext"><strong>Remove Duplicate Pages</strong><small>Find and remove repeated pages from a PDF.</small></span></a></li>
 </ul><h2 id="cat-convert-to-pdf"><a href="category-convert-to-pdf.html" style="color:inherit;text-decoration:none">Convert to PDF</a></h2>
 <p>Turn ebooks, spreadsheets and other files into PDFs you can share or print.</p>
 <ul class="toolgrid">
-<li><a href="epub-to-pdf.html">EPUB to PDF</a><small>Convert an EPUB ebook into a PDF file.</small></li>
-<li><a href="csv-to-pdf.html">CSV to PDF</a><small>Turn a CSV spreadsheet file into a PDF table you can share or print.</small></li>
+<li class="tcard" style="--h:207;--h2:252;--d:0ms"><a href="epub-to-pdf.html"><span class="ticon" aria-hidden="true">📚</span><span class="ttext"><strong>EPUB to PDF</strong><small>Convert an EPUB ebook into a PDF file.</small></span></a></li>
+<li class="tcard" style="--h:191;--h2:236;--d:35ms"><a href="csv-to-pdf.html"><span class="ticon" aria-hidden="true">📗</span><span class="ttext"><strong>CSV to PDF</strong><small>Turn a CSV spreadsheet file into a PDF table you can share or print.</small></span></a></li>
 </ul><h2 id="cat-convert-from-pdf"><a href="category-convert-from-pdf.html" style="color:inherit;text-decoration:none">Convert from PDF</a></h2>
 <p>Get editable text, documents, spreadsheets and slides back out of a PDF.</p>
 <ul class="toolgrid">
-<li><a href="pdf-to-word.html">PDF to Word</a><small>Convert a PDF into a Word document with text you can edit.</small></li>
-<li><a href="pdf-to-excel.html">PDF to Excel</a><small>Convert tables in a PDF into a spreadsheet you can edit.</small></li>
-<li><a href="pdf-to-powerpoint.html">PDF to PowerPoint</a><small>Convert a PDF into a PowerPoint presentation with its text on slides.</small></li>
-<li><a href="pdf-to-text.html">PDF to Text</a><small>Extract the plain text from a PDF file.</small></li>
-<li><a href="pdf-to-html.html">PDF to HTML</a><small>Convert a PDF into a web page you can open in any browser.</small></li>
-<li><a href="pdf-to-markdown.html">PDF to Markdown</a><small>Convert a PDF into Markdown text for notes, docs and websites.</small></li>
-<li><a href="pdf-to-epub.html">PDF to EPUB</a><small>Convert a PDF into an EPUB ebook you can read on an e-reader or phone.</small></li>
+<li class="tcard" style="--h:201;--h2:246;--d:0ms"><a href="pdf-to-word.html"><span class="ticon" aria-hidden="true">📘</span><span class="ttext"><strong>PDF to Word</strong><small>Convert a PDF into a Word document with text you can edit.</small></span></a></li>
+<li class="tcard" style="--h:177;--h2:222;--d:35ms"><a href="pdf-to-excel.html"><span class="ticon" aria-hidden="true">📗</span><span class="ttext"><strong>PDF to Excel</strong><small>Convert tables in a PDF into a spreadsheet you can edit.</small></span></a></li>
+<li class="tcard" style="--h:224;--h2:269;--d:70ms"><a href="pdf-to-powerpoint.html"><span class="ticon" aria-hidden="true">📊</span><span class="ttext"><strong>PDF to PowerPoint</strong><small>Convert a PDF into a PowerPoint presentation with its text on slides.</small></span></a></li>
+<li class="tcard" style="--h:180;--h2:225;--d:105ms"><a href="pdf-to-text.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>PDF to Text</strong><small>Extract the plain text from a PDF file.</small></span></a></li>
+<li class="tcard" style="--h:206;--h2:251;--d:140ms"><a href="pdf-to-html.html"><span class="ticon" aria-hidden="true">🌐</span><span class="ttext"><strong>PDF to HTML</strong><small>Convert a PDF into a web page you can open in any browser.</small></span></a></li>
+<li class="tcard" style="--h:208;--h2:253;--d:175ms"><a href="pdf-to-markdown.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>PDF to Markdown</strong><small>Convert a PDF into Markdown text for notes, docs and websites.</small></span></a></li>
+<li class="tcard" style="--h:176;--h2:221;--d:210ms"><a href="pdf-to-epub.html"><span class="ticon" aria-hidden="true">📚</span><span class="ttext"><strong>PDF to EPUB</strong><small>Convert a PDF into an EPUB ebook you can read on an e-reader or phone.</small></span></a></li>
 </ul><h2 id="cat-edit"><a href="category-edit.html" style="color:inherit;text-decoration:none">Edit</a></h2>
 <p>Change what is inside a PDF: add text, images, highlights, stamps, comments and signatures.</p>
 <ul class="toolgrid">
-<li><a href="edit-pdf.html">Edit PDF</a><small>Change the content of a PDF — add, move or remove text and pages.</small></li>
-<li><a href="add-text-to-pdf.html">Add Text to PDF</a><small>Type new text onto any page of a PDF.</small></li>
-<li><a href="add-image-to-pdf.html">Add Images to PDF</a><small>Place one or more images onto the pages of a PDF.</small></li>
-<li><a href="add-watermark-pdf.html">Add Watermark</a><small>Stamp a word or logo across the pages of a PDF to mark who it belongs to.</small></li>
-<li><a href="add-shapes-pdf.html">Add Shapes to PDF</a><small>Draw rectangles, circles, lines and arrows on a PDF page.</small></li>
-<li><a href="highlight-pdf.html">Highlight PDF</a><small>Mark important words in a PDF with a highlighter colour.</small></li>
-<li><a href="draw-on-pdf.html">Draw on PDF</a><small>Draw freehand lines and sketches directly on a PDF page.</small></li>
-<li><a href="add-comments-pdf.html">Add Comments</a><small>Attach notes and comments to parts of a PDF for yourself or others.</small></li>
-<li><a href="fill-pdf-forms.html">Fill PDF Forms</a><small>Type your answers into a fillable PDF form and save it.</small></li>
-<li><a href="create-pdf-forms.html">Create PDF Forms</a><small>Build a fillable PDF form with fields people can type into.</small></li>
-<li><a href="sign-pdf.html">Sign PDF</a><small>Add your signature to a PDF document.</small></li>
-<li><a href="add-stamps-pdf.html">Add Stamps</a><small>Place a ready-made stamp, such as Approved or Confidential, on a PDF page.</small></li>
-<li><a href="change-pdf-background.html">Change PDF Background</a><small>Change the background colour of PDF pages.</small></li>
-<li><a href="add-headers-footers-pdf.html">Add Headers and Footers</a><small>Add a header or footer, such as page numbers or a title, to every page of a PDF.</small></li>
+<li class="tcard" style="--h:309;--h2:354;--d:0ms"><a href="edit-pdf.html"><span class="ticon" aria-hidden="true">📕</span><span class="ttext"><strong>Edit PDF</strong><small>Change the content of a PDF — add, move or remove text and pages.</small></span></a></li>
+<li class="tcard" style="--h:257;--h2:302;--d:35ms"><a href="add-text-to-pdf.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Add Text to PDF</strong><small>Type new text onto any page of a PDF.</small></span></a></li>
+<li class="tcard" style="--h:277;--h2:322;--d:70ms"><a href="add-image-to-pdf.html"><span class="ticon" aria-hidden="true">🖼️</span><span class="ttext"><strong>Add Images to PDF</strong><small>Place one or more images onto the pages of a PDF.</small></span></a></li>
+<li class="tcard" style="--h:279;--h2:324;--d:105ms"><a href="add-watermark-pdf.html"><span class="ticon" aria-hidden="true">💧</span><span class="ttext"><strong>Add Watermark</strong><small>Stamp a word or logo across the pages of a PDF to mark who it belongs to.</small></span></a></li>
+<li class="tcard" style="--h:262;--h2:307;--d:140ms"><a href="add-shapes-pdf.html"><span class="ticon" aria-hidden="true">🔷</span><span class="ttext"><strong>Add Shapes to PDF</strong><small>Draw rectangles, circles, lines and arrows on a PDF page.</small></span></a></li>
+<li class="tcard" style="--h:261;--h2:306;--d:175ms"><a href="highlight-pdf.html"><span class="ticon" aria-hidden="true">🖍️</span><span class="ttext"><strong>Highlight PDF</strong><small>Mark important words in a PDF with a highlighter colour.</small></span></a></li>
+<li class="tcard" style="--h:306;--h2:351;--d:210ms"><a href="draw-on-pdf.html"><span class="ticon" aria-hidden="true">🎨</span><span class="ttext"><strong>Draw on PDF</strong><small>Draw freehand lines and sketches directly on a PDF page.</small></span></a></li>
+<li class="tcard" style="--h:293;--h2:338;--d:245ms"><a href="add-comments-pdf.html"><span class="ticon" aria-hidden="true">💬</span><span class="ttext"><strong>Add Comments</strong><small>Attach notes and comments to parts of a PDF for yourself or others.</small></span></a></li>
+<li class="tcard" style="--h:266;--h2:311;--d:280ms"><a href="fill-pdf-forms.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Fill PDF Forms</strong><small>Type your answers into a fillable PDF form and save it.</small></span></a></li>
+<li class="tcard" style="--h:269;--h2:314;--d:315ms"><a href="create-pdf-forms.html"><span class="ticon" aria-hidden="true">📝</span><span class="ttext"><strong>Create PDF Forms</strong><small>Build a fillable PDF form with fields people can type into.</small></span></a></li>
+<li class="tcard" style="--h:301;--h2:346;--d:350ms"><a href="sign-pdf.html"><span class="ticon" aria-hidden="true">✍️</span><span class="ttext"><strong>Sign PDF</strong><small>Add your signature to a PDF document.</small></span></a></li>
+<li class="tcard" style="--h:300;--h2:345;--d:385ms"><a href="add-stamps-pdf.html"><span class="ticon" aria-hidden="true">🔴</span><span class="ttext"><strong>Add Stamps</strong><small>Place a ready-made stamp, such as Approved or Confidential, on a PDF page.</small></span></a></li>
+<li class="tcard" style="--h:260;--h2:305;--d:420ms"><a href="change-pdf-background.html"><span class="ticon" aria-hidden="true">🌈</span><span class="ttext"><strong>Change PDF Background</strong><small>Change the background colour of PDF pages.</small></span></a></li>
+<li class="tcard" style="--h:294;--h2:339;--d:455ms"><a href="add-headers-footers-pdf.html"><span class="ticon" aria-hidden="true">📄</span><span class="ttext"><strong>Add Headers and Footers</strong><small>Add a header or footer, such as page numbers or a title, to every page of a PDF.</small></span></a></li>
 </ul><h2 id="cat-security"><a href="category-security.html" style="color:inherit;text-decoration:none">Security</a></h2>
 <p>Check and clean what a PDF reveals: metadata, permissions, signatures and private words.</p>
 <ul class="toolgrid">
-<li><a href="redact-pdf.html">Redact PDF</a><small>Black out private words in a PDF so they cannot be read.</small></li>
-<li><a href="verify-digital-signature.html">Verify Digital Signature</a><small>Check whether a PDF&#x27;s digital signature is valid and who signed it.</small></li>
-<li><a href="remove-metadata-pdf.html">Remove Metadata</a><small>Strip hidden details such as author and creation date from a PDF.</small></li>
-<li><a href="view-pdf-permissions.html">View PDF Permissions</a><small>See what a PDF allows — printing, copying text, or editing — and what is blocked.</small></li>
+<li class="tcard" style="--h:341;--h2:26;--d:0ms"><a href="redact-pdf.html"><span class="ticon" aria-hidden="true">⬛</span><span class="ttext"><strong>Redact PDF</strong><small>Black out private words in a PDF so they cannot be read.</small></span></a></li>
+<li class="tcard" style="--h:11;--h2:56;--d:35ms"><a href="verify-digital-signature.html"><span class="ticon" aria-hidden="true">✍️</span><span class="ttext"><strong>Verify Digital Signature</strong><small>Check whether a PDF&#x27;s digital signature is valid and who signed it.</small></span></a></li>
+<li class="tcard" style="--h:335;--h2:20;--d:70ms"><a href="remove-metadata-pdf.html"><span class="ticon" aria-hidden="true">ℹ️</span><span class="ttext"><strong>Remove Metadata</strong><small>Strip hidden details such as author and creation date from a PDF.</small></span></a></li>
+<li class="tcard" style="--h:357;--h2:42;--d:105ms"><a href="view-pdf-permissions.html"><span class="ticon" aria-hidden="true">🔑</span><span class="ttext"><strong>View PDF Permissions</strong><small>See what a PDF allows — printing, copying text, or editing — and what is blocked.</small></span></a></li>
 </ul>
 </main>
 <footer><p><a href="../">I AM PDF</a> — every tool free, no account, no sign-up. Most tools run entirely in your browser, so your files stay on your device.</p></footer>
