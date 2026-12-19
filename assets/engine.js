@@ -9917,6 +9917,72 @@ function enhanceXY(body){
   var anchor=fields[0]||x;
   anchor.parentNode.insertBefore(box,anchor);
 }
+
+function enhanceSelect(el){
+  if(el.dataset.mc) return; el.dataset.mc='1';
+  if(el.options.length<2 || el.options.length>14) return;
+  var vals=Array.prototype.map.call(el.options,function(o){return o.value;});
+  if(/position/i.test(labelOf(el)) && vals.every(function(v){return /^[tmb][lcr]$/.test(v);})){
+    var box=document.createElement('div'); box.className='mc-pos';
+    box.innerHTML='<div class="mc-pos-title">👆 Tap the position</div>';
+    var grid=document.createElement('div'); grid.className='mc-grid';
+    ['tl','tc','tr','ml','mc','mr','bl','bc','br'].forEach(function(code){
+      var b=document.createElement('button'); b.type='button'; b.className='mc-cell';
+      b.innerHTML='<span class="mc-dot"></span>';
+      if(vals.indexOf(code)<0){ b.disabled=true; b.style.opacity='.25'; }
+      else{
+        if(el.value===code) b.classList.add('on');
+        b.addEventListener('click',function(){
+          grid.querySelectorAll('.mc-cell').forEach(function(c){c.classList.remove('on');});
+          b.classList.add('on'); el.value=code;
+          el.dispatchEvent(new Event('input',{bubbles:true}));
+          el.dispatchEvent(new Event('change',{bubbles:true}));
+        });
+      }
+      grid.appendChild(b);
+    });
+    box.appendChild(grid);
+    el.parentNode.insertBefore(box, el.nextSibling);
+    el.classList.add('mc-select-small');
+    return;
+  }
+  var row=document.createElement('div'); row.className='mc-chips mc-options';
+  function paint(){
+    row.querySelectorAll('.mc-chip').forEach(function(c){
+      c.classList.toggle('on', c.dataset.v===el.value);
+    });
+  }
+  Array.prototype.forEach.call(el.options,function(o){
+    var b=document.createElement('button'); b.type='button'; b.className='mc-chip';
+    b.textContent=o.textContent; b.dataset.v=o.value;
+    b.addEventListener('click',function(){
+      el.value=o.value;
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+      el.dispatchEvent(new Event('change',{bubbles:true}));
+      paint();
+    });
+    row.appendChild(b);
+  });
+  el.addEventListener('change',paint);
+  el.parentNode.insertBefore(row, el.nextSibling);
+  el.classList.add('mc-select-small');
+  paint();
+}
+function enhanceDate(el){
+  if(el.dataset.mc) return; el.dataset.mc='1';
+  var row=document.createElement('div'); row.className='mc-chips';
+  [['Today',0],['Tomorrow',1],['+7 days',7],['+30 days',30]].forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='mc-chip'; b.textContent=c[0];
+    b.addEventListener('click',function(){
+      var d=new Date(); d.setDate(d.getDate()+c[1]);
+      el.value=d.toISOString().slice(0,10);
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+      el.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    row.appendChild(b);
+  });
+  el.parentNode.insertBefore(row, el.nextSibling);
+}
 function enhanceAll(){
   var body=document.getElementById('sheetBody');
   if(!body) return;
@@ -9924,6 +9990,8 @@ function enhanceAll(){
   body.querySelectorAll('input[type="number"],input[type="range"]:not(.mc-slider)').forEach(enhanceNumber);
   body.querySelectorAll('input[type="color"]').forEach(enhanceColor);
   body.querySelectorAll('input[type="text"]').forEach(enhancePagesText);
+  body.querySelectorAll('select').forEach(enhanceSelect);
+  body.querySelectorAll('input[type="date"]').forEach(enhanceDate);
 }
 var body=document.getElementById('sheetBody');
 if(body){
