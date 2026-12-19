@@ -9508,7 +9508,7 @@ function renderGrid(){
       + '<h3>'+esc(t.name)+'</h3>'
       + '<p>'+esc(t.desc || t.category)+'</p>'
       + '<span class="cat">'+esc(t.category)+'</span>';
-    card.addEventListener('click', function(){ window.location.href = 'tools/' + t.id + '.html'; });
+    card.addEventListener('click', function(){ openTool(t.id); });
     grid.appendChild(card);
   });
 }
@@ -9701,7 +9701,7 @@ function routeHash(){
   if(INFO_PAGES.indexOf('page-'+h)>=0){ showPage('page-'+h); return; }
   if(h){
     for(var i=0;i<CATALOG.length;i++){
-      if(CATALOG[i].id===h){ window.location.replace('tools/' + h + '.html'); break; }
+      if(CATALOG[i].id===h){ hidePages(); openTool(h); break; }
     }
   }
 }
@@ -9712,7 +9712,7 @@ document.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('[data-close-page]');
   if(b){ e.preventDefault(); hidePages(); document.getElementById('tools').scrollIntoView({behavior:'smooth'}); return; }
   var g = e.target.closest && e.target.closest('[data-goto]');
-  if(g){ e.preventDefault(); window.location.href = 'tools/' + g.getAttribute('data-goto') + '.html'; }
+  if(g){ e.preventDefault(); hidePages(); openTool(g.getAttribute('data-goto')); }
 });
 
 /* ---------- init ---------- */
