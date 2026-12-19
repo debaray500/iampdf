@@ -183,6 +183,82 @@ body.dark .result pre{background:#05081a}
 body.dark footer{background:#0b1030}
 @media(max-width:480px){.logo>span>span{display:none}.logo b{font-size:15px}.logo-mark{width:36px;height:36px;font-size:13px}.hwrap{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* colorful-2026: rainbow animated theme (CSS only, reduced-motion respected above) */
+@keyframes rainbowShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes wiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-7deg) scale(1.12)}75%{transform:rotate(7deg) scale(1.12)}}
+@keyframes hueSpin{to{filter:hue-rotate(360deg)}}
+body{background:linear-gradient(180deg,#fdf4ff 0%,#eef4ff 30%,#ecfeff 55%,#f0fdf4 78%,#fffbeb 100%)}
+body.dark{background:linear-gradient(180deg,#0d0620 0%,#070b1e 35%,#04121f 65%,#0a0618 100%)}
+header{background:linear-gradient(90deg,#1e1b4b,#6d28d9,#db2777,#ea580c,#6d28d9,#1e1b4b);background-size:300% 100%;animation:rainbowShift 16s ease infinite}
+.logo-mark{background:linear-gradient(135deg,#f59e0b,#ef4444,#ec4899,#8b5cf6,#2563eb);background-size:250% 250%;animation:rainbowShift 6s ease infinite;box-shadow:0 6px 20px rgba(236,72,153,.55)}
+.search{transition:box-shadow .2s,border-color .2s}
+.search:focus-within{border-color:#f0abfc;box-shadow:0 0 0 3px rgba(240,171,252,.45),0 0 22px rgba(168,85,247,.65)}
+.iconbtn{transition:transform .25s}
+.iconbtn:hover{transform:rotate(180deg) scale(1.08)}
+.hero{background:linear-gradient(120deg,#312e81,#6d28d9,#be185d,#ea580c,#0e7490,#1d4ed8,#312e81);background-size:320% 320%;animation:rainbowShift 18s ease infinite}
+.blob{position:absolute;border-radius:50%;pointer-events:none;opacity:.5;animation:floaty 7s ease-in-out infinite}
+.blob.b1{width:150px;height:150px;right:-40px;top:-50px;background:radial-gradient(circle at 35% 35%,#fde68a,#f59e0b 65%,transparent 72%)}
+.blob.b2{width:100px;height:100px;right:16%;bottom:-46px;background:radial-gradient(circle at 35% 35%,#a5f3fc,#06b6d4 65%,transparent 72%);animation-delay:-2s}
+.blob.b3{width:70px;height:70px;left:4%;top:14px;background:radial-gradient(circle at 35% 35%,#fbcfe8,#ec4899 65%,transparent 72%);animation-delay:-4s}
+.blob.b4{width:52px;height:52px;left:42%;bottom:8px;background:radial-gradient(circle at 35% 35%,#bbf7d0,#22c55e 65%,transparent 72%);animation-delay:-1s}
+.hero .eyebrow{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff}
+.hero h1 .g{background:linear-gradient(90deg,#fde68a,#f9a8d4,#c4b5fd,#7dd3fc,#6ee7b7,#fde68a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rainbowShift 7s ease infinite}
+.hero p{color:#f3e8ff}
+.stat{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);transition:transform .2s}
+.stat:hover{transform:translateY(-3px) scale(1.04)}
+.stat:nth-child(1) b{color:#fde68a}.stat:nth-child(2) b{color:#6ee7b7}.stat:nth-child(3) b{color:#7dd3fc}
+.btn{transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(90deg,#f59e0b,#ef4444,#ec4899,#8b5cf6,#2563eb,#f59e0b);background-size:280% 100%;animation:rainbowShift 8s ease infinite;box-shadow:0 12px 30px rgba(219,39,119,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.cats{background:rgba(255,251,255,.92)}
+body.dark .cats{background:rgba(13,6,32,.92)}
+.pill{border:2px solid hsl(var(--pc,262) 85% 72%);color:hsl(var(--pc,262) 75% 34%);background:hsl(var(--pc,262) 100% 97%);transition:transform .16s,box-shadow .16s}
+.pill::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:hsl(var(--pc,262) 90% 55%);margin-right:7px;vertical-align:1px}
+.pill:hover{transform:translateY(-2px) scale(1.04);border-color:hsl(var(--pc,262) 90% 55%);color:hsl(var(--pc,262) 80% 30%);box-shadow:0 8px 18px hsl(var(--pc,262) 90% 60% / .35)}
+.pill.active{background:linear-gradient(120deg,hsl(var(--pc,262) 90% 52%),hsl(calc(var(--pc,262) + 45) 90% 55%));color:#fff;border-color:transparent;box-shadow:0 8px 20px hsl(var(--pc,262) 90% 55% / .5)}
+.pill.active::before{background:#fff}
+body.dark .pill{background:hsl(var(--pc,262) 55% 16%);color:hsl(var(--pc,262) 95% 82%)}
+body.dark .pill.active{color:#fff}
+.sec-head h2{background:linear-gradient(90deg,#dc2626,#ea580c,#ca8a04,#16a34a,#0891b2,#2563eb,#9333ea,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{--h:262;--h2:307;background:linear-gradient(155deg,hsl(var(--h) 100% 96%) 0%,#ffffff 52%,hsl(var(--h2) 100% 94%) 100%);border:2px solid hsl(var(--h) 88% 74%);border-radius:20px;box-shadow:0 6px 18px hsl(var(--h) 85% 55% / .18);animation:cardIn .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0ms)}
+.card::before{height:6px;background:linear-gradient(90deg,hsl(var(--h) 95% 55%),hsl(var(--h2) 95% 58%));opacity:1}
+.card::after{content:"";position:absolute;width:96px;height:96px;border-radius:50%;right:-38px;top:-38px;background:hsl(var(--h2) 95% 70% / .28);pointer-events:none;transition:transform .3s}
+.card:hover,.card:focus-visible{transform:translateY(-6px) scale(1.025) rotate(-.5deg);border-color:hsl(var(--h) 95% 55%);box-shadow:0 18px 36px hsl(var(--h) 90% 50% / .38)}
+.card:hover::after{transform:scale(1.5)}
+.card:active{transform:translateY(-2px) scale(.98)}
+.tile{width:56px;height:56px;border-radius:17px;font-size:28px;background:linear-gradient(135deg,hsl(var(--h) 95% 55%),hsl(var(--h2) 95% 58%));border:2.5px solid #fff;box-shadow:0 9px 20px hsl(var(--h) 90% 50% / .45);position:relative;z-index:1}
+.card:hover .tile{animation:wiggle .5s ease}
+.card h3{color:hsl(var(--h) 70% 24%);position:relative;z-index:1}
+.card p{color:#475069;position:relative;z-index:1}
+.card .cat{color:hsl(var(--h) 85% 38%)!important;position:relative;z-index:1}
+body.dark .card{background:linear-gradient(155deg,hsl(var(--h) 60% 17%) 0%,#101736 55%,hsl(var(--h2) 60% 15%) 100%);border-color:hsl(var(--h) 80% 45%)}
+body.dark .card h3{color:hsl(var(--h) 100% 88%)}
+body.dark .card p{color:#b6c0e8}
+body.dark .card .cat{color:hsl(var(--h) 100% 76%)!important}
+body.dark .tile{border-color:rgba(255,255,255,.35)}
+.trust{background:linear-gradient(120deg,#7c2d12,#9d174d,#6d28d9,#1d4ed8,#0f766e);background-size:280% 280%;animation:rainbowShift 16s ease infinite;box-shadow:0 20px 44px rgba(157,23,77,.35)}
+.trust .ic{display:inline-block;font-size:30px;transition:transform .25s}
+.trust div:hover .ic{animation:wiggle .5s ease}
+.faq h2{background:linear-gradient(90deg,#9333ea,#db2777,#ea580c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.faq-item{border:2px solid #e9d5ff;border-left:7px solid #9333ea;transition:transform .18s,box-shadow .18s}
+.faq-item:hover{transform:translateX(4px);box-shadow:0 10px 24px rgba(147,51,234,.16)}
+.faq-item:nth-child(3n+1){border-left-color:#db2777}.faq-item:nth-child(3n+2){border-left-color:#0891b2}.faq-item:nth-child(3n){border-left-color:#16a34a}
+body.dark .faq-item{border-color:#2b3565}
+footer{border-top:5px solid transparent;border-image:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#06b6d4,#8b5cf6,#ec4899) 1}
+.runbtn{background:linear-gradient(90deg,#f59e0b,#ef4444,#ec4899,#8b5cf6,#2563eb,#f59e0b);background-size:280% 100%;animation:rainbowShift 8s ease infinite;transition:transform .16s}
+.runbtn:hover:not(:disabled){transform:translateY(-2px) scale(1.01)}
+.sheet-head .tile{font-size:24px}
+.tooldesc{background:linear-gradient(120deg,#fdf4ff,#eef4ff,#ecfeff);border-color:#e9d5ff}
+body.dark .tooldesc{background:linear-gradient(120deg,#2a1150,#131a4a,#0a2a3a)}
+.infopage h2{background:linear-gradient(90deg,#2563eb,#9333ea,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.empty b{font-size:22px}
+@media(min-width:760px){.sheet:not(.open){transform:translate(-50%,130%);visibility:hidden}}
+.sheet{transition:transform .28s cubic-bezier(.32,.9,.35,1),visibility .28s}
 </style>
 </head>
 <body>
@@ -201,6 +277,7 @@ body.dark footer{background:#0b1030}
 </header>
 
 <section class="hero" id="top">
+  <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span><span class="blob b3" aria-hidden="true"></span><span class="blob b4" aria-hidden="true"></span>
   <div class="hwrap2">
     <span class="eyebrow anim">✦ 100% Free &nbsp;•&nbsp; No sign-up &nbsp;•&nbsp; Free to use</span>
     <h1 class="anim2">Every tool you need.<br><span class="g">One free website.</span></h1>
@@ -9731,6 +9808,11 @@ var CAT_COLORS = {
   'Internet & Privacy':'#334155','Data & Tables':'#b45309','Home, Travel & Life':'#be185d'
 };
 function catColor(c){ return CAT_COLORS[c] || '#4f46e5'; }
+var CAT_HUES = {"PDF Tools": 222, "Advanced PDF Tools": 262, "Edit": 284, "Document Tools": 190, "Convert to PDF": 212, "Convert from PDF": 198, "Optimize": 152, "Security": 2, "OCR & Scan": 292, "OCR and Scanner": 304, "Image Tools": 330, "File Converters": 24, "Calculators & Math": 174, "Writing & Text": 96, "Audio & Media": 316, "Communication & Language": 204, "Productivity & Organization": 244, "Money & Commerce": 138, "Time & Planning": 164, "Internet & Privacy": 232, "Data & Tables": 38, "Home, Travel & Life": 346};
+var CAT_ICONS = {"PDF Tools": "📕", "Advanced PDF Tools": "🚀", "Edit": "✏️", "Document Tools": "📄", "Convert to PDF": "📥", "Convert from PDF": "📤", "Optimize": "⚡", "Security": "🛡️", "OCR & Scan": "🔍", "OCR and Scanner": "📷", "Image Tools": "🖼️", "File Converters": "🔄", "Calculators & Math": "🧮", "Writing & Text": "✍️", "Audio & Media": "🎬", "Communication & Language": "🌐", "Productivity & Organization": "✅", "Money & Commerce": "💰", "Time & Planning": "⏰", "Internet & Privacy": "🔐", "Data & Tables": "📊", "Home, Travel & Life": "🏠"};
+var ICON_RULES = [["qr-code", "🔲"], ["barcode", "🏷️"], ["youtube", "📺"], ["password", "🔐"], ["protect", "🔐"], ["unlock", "🔓"], ["encrypt", "🛡️"], ["hash", "#️⃣"], ["checksum", "✅"], ["signature", "✍️"], ["sign-pdf", "✍️"], ["redact", "⬛"], ["watermark", "💧"], ["merge", "🧩"], ["split", "✂️"], ["compress", "🗜️"], ["rotate", "🔄"], ["flip", "🔄"], ["organize", "🗂️"], ["delete", "🗑️"], ["extract", "📤"], ["page-number", "🔢"], ["bates", "🔢"], ["repair", "🛠️"], ["bookmark", "🔖"], ["header", "📄"], ["footer", "📄"], ["flatten", "📏"], ["attachment", "📎"], ["compare", "⚖️"], ["comparison", "⚖️"], ["batch", "📦"], ["workflow", "⚙️"], ["automation", "🤖"], ["form", "📝"], ["highlight", "🖍️"], ["draw", "🎨"], ["shapes", "🔷"], ["stamps", "🔴"], ["comments", "💬"], ["background", "🌈"], ["scanner", "📷"], ["scan", "📷"], ["ocr", "🔍"], ["edge-detection", "📐"], ["perspective", "📐"], ["crop", "🔲"], ["resize", "📐"], ["background-remover", "🌅"], ["blur", "🌫️"], ["sharpen", "✨"], ["noise", "📺"], ["enhancer", "✨"], ["border", "🖼️"], ["frame", "🖼️"], ["color", "🎨"], ["palette", "🎨"], ["metadata", "ℹ️"], ["thumbnail", "🖼️"], ["image", "🖼️"], ["jpg", "🖼️"], ["png", "🖼️"], ["webp", "🖼️"], ["gif", "🎞️"], ["video", "🎬"], ["audio", "🎵"], ["voice", "🎙️"], ["speech", "🗣️"], ["subtitle", "💬"], ["docx", "📘"], ["word", "📘"], ["xlsx", "📗"], ["excel", "📗"], ["csv", "📗"], ["pptx", "📊"], ["powerpoint", "📊"], ["epub", "📚"], ["markdown", "📝"], ["html", "🌐"], ["json", "💻"], ["xml", "💻"], ["zip", "🗜️"], ["rtf", "📄"], ["txt", "📝"], ["text", "📝"], ["document", "📄"], ["bmi", "❤️"], ["percentage", "％"], ["discount", "🏷️"], ["tax", "🧾"], ["tip-", "💸"], ["bill", "🧾"], ["average", "➗"], ["ratio", "➗"], ["fraction", "➗"], ["age-", "🎂"], ["birthday", "🎂"], ["anniversary", "💍"], ["speed", "🚀"], ["fuel", "⛽"], ["electricity", "⚡"], ["loan", "🏦"], ["interest", "📈"], ["salary", "💵"], ["overtime", "💵"], ["commission", "💵"], ["budget", "💰"], ["expense", "🧾"], ["income", "💵"], ["savings", "🐷"], ["debt", "💳"], ["invoice", "🧾"], ["quotation", "🧾"], ["purchase", "🛒"], ["currency", "💱"], ["exchange-rate", "💱"], ["installment", "💳"], ["profit", "📈"], ["break-even", "⚖️"], ["calculator", "🧮"], ["unit-converter", "📏"], ["converter", "🔄"], ["conversion", "🔄"], ["email", "✉️"], ["essay", "🎓"], ["letter", "✉️"], ["resume", "📄"], ["grammar", "✅"], ["summar", "📌"], ["hashtag", "#️⃣"], ["caption", "📸"], ["blog", "📰"], ["dictionary", "📖"], ["synonym", "📖"], ["antonym", "📖"], ["vocabulary", "📖"], ["pronunciation", "🗣️"], ["language", "🌐"], ["translate", "🌐"], ["typing", "⌨️"], ["rewriter", "✏️"], ["expander", "↔️"], ["shortener", "↩️"], ["case-converter", "🔠"], ["counter", "🔢"], ["notes", "🗒️"], ["journal", "📔"], ["todo", "✅"], ["checklist", "✅"], ["shopping", "🛒"], ["grocery", "🛒"], ["habit", "🎯"], ["goal", "🎯"], ["planner", "🗓️"], ["reminder", "🔔"], ["pomodoro", "🍅"], ["focus", "🎯"], ["study", "🎓"], ["exam", "🎓"], ["project", "📋"], ["decision", "🧭"], ["favorites", "⭐"], ["favorite", "⭐"], ["clock", "🕐"], ["time-zone", "🌍"], ["alarm", "⏰"], ["stopwatch", "⏱️"], ["countdown", "⏳"], ["calendar", "📅"], ["event", "🎉"], ["travel", "✈️"], ["trip", "✈️"], ["distance", "📍"], ["recipe", "🍳"], ["kitchen", "🍳"], ["meal", "🍽️"], ["water", "💧"], ["fitness", "💪"], ["workout", "💪"], ["body-measurement", "📏"], ["clothing", "👕"], ["home", "🏠"], ["house", "🏠"], ["plant", "🌱"], ["emergency", "🚨"], ["moving", "📦"], ["maintenance", "🔧"], ["cleaning", "🧹"], ["inventory", "📦"], ["url", "🔗"], ["link", "🔗"], ["ip-", "🌐"], ["dns", "🌐"], ["website", "🌐"], ["internet", "🌐"], ["network", "📶"], ["regex", "🔤"], ["clipboard", "📋"], ["duplicate", "👯"], ["random", "🎲"], ["picker", "🎲"], ["shuffle", "🔀"], ["lorem", "🔡"], ["sorting", "↕️"], ["filter", "🧹"], ["splitter", "✂️"], ["merger", "🧩"], ["data", "📊"], ["table", "📊"], ["list", "📋"], ["file-manager", "📁"], ["recent", "🕘"], ["share", "🔗"], ["print", "🖨️"], ["viewer", "👁️"], ["inspector", "🔍"], ["optimizer", "⚡"], ["optimize", "⚡"], ["pdfa", "🗄️"], ["permissions", "🔑"], ["verify", "✅"], ["secure", "🔒"], ["privacy", "🛡️"], ["temp-file", "🧹"], ["meeting", "🤝"], ["conversation", "💬"], ["message", "💬"], ["invitation", "💌"], ["thank-you", "💌"], ["apology", "💌"], ["name-", "🏷️"], ["schedule", "🗓️"], ["shift", "🕐"], ["attendance", "✅"], ["leave", "🌴"], ["deadline", "⏰"], ["routine", "🔁"], ["sleep", "😴"], ["break-reminder", "☕"], ["working", "💼"], ["date", "📅"], ["time", "⏰"], ["pdf", "📕"]];
+function toolIcon(t){ var id=t.id; for(var i=0;i<ICON_RULES.length;i++){ if(id.indexOf(ICON_RULES[i][0])>=0) return ICON_RULES[i][1]; } return CAT_ICONS[t.category] || '🧰'; }
+function toolHue(t){ var base=(CAT_HUES[t.category]!=null?CAT_HUES[t.category]:262); var h=0; for(var i=0;i<t.id.length;i++){ h=(h*31+t.id.charCodeAt(i))%997; } return ((base + (h%57) - 28) % 360 + 360) % 360; }
 function initials(name){
   var w = name.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean);
   return ((w[0]||'?')[0] + ((w[1]||'')[0]||'')).toUpperCase();
@@ -9768,14 +9850,16 @@ function renderCats(){
   var el = $('cats'); el.innerHTML = '';
   var all = document.createElement('button');
   all.className = 'pill' + (activeCat==='All' ? ' active' : '');
-  all.textContent = 'All · ' + CATALOG.length;
+  all.style.setProperty('--pc', 292);
+  all.textContent = '🌈 All · ' + CATALOG.length;
   all.onclick = function(){ activeCat='All'; renderCats(); renderGrid(); };
   el.appendChild(all);
   cats.forEach(function(c){
     var n = CATALOG.filter(function(t){return t.category===c;}).length;
     var b = document.createElement('button');
     b.className = 'pill' + (activeCat===c ? ' active' : '');
-    b.innerHTML = esc(c) + ' <span class="n">' + n + '</span>';
+    b.style.setProperty('--pc', (CAT_HUES[c]!=null?CAT_HUES[c]:262));
+    b.innerHTML = (CAT_ICONS[c]||'🧰') + ' ' + esc(c) + ' <span class="n">' + n + '</span>';
     b.onclick = function(){ activeCat=c; renderCats(); renderGrid(); document.getElementById('tools').scrollIntoView({behavior:'smooth'}); };
     el.appendChild(b);
   });
@@ -9792,15 +9876,18 @@ function renderGrid(){
   $('secTitle').textContent = activeCat==='All' ? 'All tools' : activeCat;
   $('secCount').textContent = list.length + ' of ' + CATALOG.length + ' tools';
   $('empty').style.display = list.length ? 'none' : 'block';
-  list.forEach(function(t){
+  list.forEach(function(t, idx){
     var card = document.createElement('button');
     card.className = 'card'; card.type = 'button';
     card.setAttribute('data-id', t.id);
-    var col = catColor(t.category);
-    card.innerHTML = '<span class="tile" style="background:linear-gradient(135deg,'+col+','+col+'cc)">'+esc(initials(t.name))+'</span>'
+    var hue = toolHue(t);
+    card.style.setProperty('--h', hue);
+    card.style.setProperty('--h2', (hue + 45) % 360);
+    card.style.setProperty('--d', Math.min(idx, 24) * 35 + 'ms');
+    card.innerHTML = '<span class="tile" aria-hidden="true">'+toolIcon(t)+'</span>'
       + '<h3>'+esc(t.name)+'</h3>'
       + '<p>'+esc(t.desc || t.category)+'</p>'
-      + '<span class="cat" style="color:'+col+'">'+esc(t.category)+'</span>';
+      + '<span class="cat">'+esc(t.category)+'</span>';
     card.addEventListener('click', function(){ openTool(t.id); });
     grid.appendChild(card);
   });
@@ -9910,9 +9997,11 @@ function openTool(id){
   if(!tool) return;
   var spec = Registry[id] || null;
   currentTool = tool; currentSpec = spec;
-  var col = catColor(tool.category);
-  $('sheetTile').textContent = initials(tool.name);
-  $('sheetTile').style.background = 'linear-gradient(135deg,'+col+','+col+'cc)';
+  var hue = toolHue(tool);
+  $('sheetTile').textContent = toolIcon(tool);
+  $('sheetTile').style.setProperty('--h', hue);
+  $('sheetTile').style.setProperty('--h2', (hue + 45) % 360);
+  $('sheetTile').style.background = 'linear-gradient(135deg,hsl('+hue+' 95% 55%),hsl('+((hue+45)%360)+' 95% 58%))';
   $('sheetTitle').textContent = tool.name;
   $('sheetCat').textContent = tool.category + (tool.desc ? ' — ' + tool.desc : '');
   var html = tool.desc ? '<p class="tooldesc">'+esc(tool.desc)+'</p>' : '';
