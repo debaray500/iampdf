@@ -9573,6 +9573,7 @@ var sheet = $('sheet'), sheetBack = $('sheetBack'), sheetBody = $('sheetBody');
 var currentTool = null, currentSpec = null;
 function closeSheet(){ if(window.__TOOL_PAGE_ID){ window.location.href = '../'; return; } sheet.classList.remove('open'); sheetBack.classList.remove('open'); currentTool=null; }
 $('sheetClose').addEventListener('click', closeSheet);
+var sbb=$('sheetBackBtn'); if(sbb) sbb.addEventListener('click', closeSheet);
 sheetBack.addEventListener('click', closeSheet);
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
 
